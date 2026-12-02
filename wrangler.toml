@@ -1,6 +1,9 @@
 #:schema node_modules/wrangler/config-schema.json
 name = "sylvode-org-site"
 compatibility_date = "2026-12-01"
+# Host and scheme redirects only (see worker/index.js); everything else is
+# passed to the static assets through the ASSETS binding.
+main = "worker/index.js"
 
 routes = [
   { pattern = "sylvode.org", custom_domain = true },
@@ -9,5 +12,9 @@ routes = [
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+# Routing to the Worker is by path only, so it must run first on every path
+# to see www.sylvode.org and plain http requests.
+run_worker_first = true
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"

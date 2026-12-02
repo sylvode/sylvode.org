@@ -12,7 +12,7 @@
     "check:entity": "node scripts/check-entity.mjs",
     "deploy:dry": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy",
-    "test": "node --test tests/family-map/family-map.test.ts tests/brand/mark.test.ts tests/i18n/parity.test.ts tests/i18n/line-breaks.test.ts tests/catalogue/license.test.ts tests/gate/html-tokens.test.ts tests/gate/gate-cases.test.ts"
+    "test": "node --test tests/family-map/family-map.test.ts tests/brand/mark.test.ts tests/i18n/parity.test.ts tests/i18n/line-breaks.test.ts tests/catalogue/license.test.ts tests/gate/html-tokens.test.ts tests/gate/gate-cases.test.ts tests/worker/redirect.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
