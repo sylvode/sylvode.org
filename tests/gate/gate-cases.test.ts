@@ -1,6 +1,10 @@
 // The build gate (scripts/check-dist.mjs) against mutated copies of the built
 // site: the clean copy passes, and every mutation fails with the rule that
 // names it. Needs dist/ (run `npm run build` first); skipped without it.
+// Cases about the family map's script and data need a build with the map
+// (`showFamilyMap` on in src/config/projects.ts) and are skipped without it;
+// cases marked `off` check that a build without the map stays script-free.
+// The home page's product cards (`showHomeProducts`) work the same way.
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { showFamilyMap, showHomeProducts } from '../../src/config/projects.ts';
 
 const root = new URL('../../', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -19,6 +24,10 @@ interface Case {
   name: string;
   mutate: Mutation;
   expect: RegExp;
+  /** Only for a build with the family map on, or only for one with it off. */
+  map?: 'on' | 'off';
+  /** Only for a build with the home product cards on, or only for one with them off. */
+  products?: 'on' | 'off';
 }
 
 const edit = (file: string, fn: (s: string) => string): Mutation => (dir) => {
@@ -62,9 +71,9 @@ const bypasses: Case[] = [
   {
     name: 'G5 duplicate data-map before the real one',
     mutate: edit('index.html', (s) => s.replace('<figure class="mapfig" ', `<figure class="mapfig" data-map='{"groups":[]}' `)),
-    expect: /repeats attribute data-map/
+    expect: /repeats attribute data-map/, map: 'on'
   },
-  { name: 'G5 data-map on another element of home', mutate: inject('index.html', '<div data-map=x></div>'), expect: /data-map on <div> other than figure\.mapfig/ },
+  { name: 'G5 data-map on another element of home', mutate: inject('index.html', '<div data-map=x></div>'), expect: /data-map on <div> other than figure\.mapfig/, map: 'on' },
   { name: 'G6 &nbsp; in the name', mutate: inject('projects/index.html', '<p>Sylvode&nbsp;LLC</p>'), expect: /in visible text outside the company panel/ },
   { name: 'G6 name split by markup', mutate: inject('projects/index.html', '<p>Sylvode <b>LLC</b></p>'), expect: /in visible text outside the company panel/ },
   { name: 'G6 &#32; in the name', mutate: inject('projects/index.html', '<p>Sylvode&#32;LLC</p>'), expect: /in visible text outside the company panel/ },
@@ -77,9 +86,9 @@ const bypasses: Case[] = [
   { name: 'G7 hidden legal name in the About panel', mutate: edit('about/index.html', (s) => s.replace(LEGAL_DD, '<dd hidden itemprop="legalName">Sylvode LLC</dd>')), expect: /lacks the visible legal name/ },
   { name: 'G7 aria-hidden legal name', mutate: edit('about/index.html', (s) => s.replace(LEGAL_DD, '<dd aria-hidden="true" itemprop="legalName">Sylvode LLC</dd>')), expect: /lacks the visible legal name/ },
   { name: 'G7 legal name under a hiding class', mutate: edit('about/index.html', (s) => s.replace(LEGAL_DD, '<dd class="fm-vh" itemprop="legalName">Sylvode LLC</dd>')), expect: /lacks the visible legal name/ },
-  { name: 'G8 JSON note and public:false in JS', mutate: appendJs(`;JSON.parse('{"note":"x","public":false}');`), expect: /note.*catalogue data outside the client data contract/ },
-  { name: 'G8 escaped note key in JS', mutate: appendJs(`;JSON.parse('{"no\\x74e":"x"}');`), expect: /note.*catalogue data outside the client data contract/ },
-  { name: 'G8 relation literal in JS', mutate: appendJs(';var r={from:"ramflux",to:"fenfa",both:!1};'), expect: /from\|to.*catalogue data outside the client data contract/ },
+  { name: 'G8 JSON note and public:false in JS', mutate: appendJs(`;JSON.parse('{"note":"x","public":false}');`), expect: /note.*catalogue data outside the client data contract/, map: 'on' },
+  { name: 'G8 escaped note key in JS', mutate: appendJs(`;JSON.parse('{"no\\x74e":"x"}');`), expect: /note.*catalogue data outside the client data contract/, map: 'on' },
+  { name: 'G8 relation literal in JS', mutate: appendJs(';var r={from:"ramflux",to:"fenfa",both:!1};'), expect: /from\|to.*catalogue data outside the client data contract/, map: 'on' },
   { name: 'G9 script in a .htm file', mutate: (d) => writeFileSync(join(d, 'x.htm'), '<script>alert(1)</script>'), expect: /x\.htm: <script> in a non-HTML markup file/ },
   { name: 'G9 script in an SVG', mutate: edit('icons/arrow-right.svg', (s) => s.replace('</svg>', '<script>alert(1)</script></svg>')), expect: /arrow-right\.svg: <script> in a non-HTML markup file/ },
   { name: 'G9 script in an XML file', mutate: edit('sitemap-0.xml', (s) => s.replace('</urlset>', '<script xmlns="http://www.w3.org/1999/xhtml">alert(1)</script></urlset>')), expect: /sitemap-0\.xml: <script> in a non-HTML markup file/ },
@@ -95,7 +104,7 @@ const bypasses: Case[] = [
 // Rules that held before; they must keep holding with the parser.
 const regressions: Case[] = [
   { name: 'inline script', mutate: inject('about/index.html', '<script>alert(1)</script>'), expect: /inline script/ },
-  { name: 'entry module on About', mutate: (d) => inject('about/index.html', `<script type="module" src="/_astro/${astro(d, /^FamilyMap\./)}"></script>`)(d), expect: /on a page other than home/ },
+  { name: 'entry module on About', mutate: (d) => inject('about/index.html', `<script type="module" src="/_astro/${astro(d, /^FamilyMap\./)}"></script>`)(d), expect: /on a page other than home/, map: 'on' },
   { name: 'javascript: mixed case', mutate: inject('about/index.html', '<a href="JaVaScRiPt:alert(1)">x</a>'), expect: /script URL/ },
   { name: 'javascript: numeric entity', mutate: inject('about/index.html', '<a href="&#106;avascript:alert(1)">x</a>'), expect: /script URL/ },
   { name: 'javascript: &#9;', mutate: inject('about/index.html', '<a href="java&#9;script:alert(1)">x</a>'), expect: /script URL/ },
@@ -106,27 +115,56 @@ const regressions: Case[] = [
   { name: 'SVG image href', mutate: inject('about/index.html', '<svg><image href="https://evil.example/x.png"/></svg>'), expect: /third-party resource <image href=/ },
   { name: 'data: image', mutate: inject('about/index.html', '<img src="data:image/png;base64,AAAA" alt="">'), expect: /data: URL in <img src>/ },
   { name: 'inline style attribute', mutate: inject('about/index.html', '<p style="color:red">x</p>'), expect: /inline style/ },
-  { name: 'data-map extra key', mutate: editMap((d) => (d.extra = 1)), expect: /data-map rejected/ },
-  { name: 'data-map note field', mutate: editMap((d) => (d.relations[0].note = 'x')), expect: /data-map contains "note" or "public"/ },
-  { name: 'data-map public flag', mutate: editMap((d) => (d.relations[0].public = false)), expect: /data-map contains "note" or "public"/ },
+  { name: 'data-map extra key', mutate: editMap((d) => (d.extra = 1)), expect: /data-map rejected/, map: 'on' },
+  { name: 'data-map note field', mutate: editMap((d) => (d.relations[0].note = 'x')), expect: /data-map contains "note" or "public"/, map: 'on' },
+  { name: 'data-map public flag', mutate: editMap((d) => (d.relations[0].public = false)), expect: /data-map contains "note" or "public"/, map: 'on' },
   {
     name: 'data-map relation not declared in projects.ts',
     mutate: editMap((d) => d.relations.push({ from: 'fenfa', to: 'fluxpeer', both: false, textKey: 'x' })),
-    expect: /data-map relations differ from the public relations/
+    expect: /data-map relations differ from the public relations/, map: 'on'
   },
-  { name: 'data-map product renamed', mutate: editMap((d) => (d.products[0].id = 'other')), expect: /data-map products differ/ },
+  { name: 'data-map product renamed', mutate: editMap((d) => (d.products[0].id = 'other')), expect: /data-map products differ/, map: 'on' },
   { name: 'data-map on About (double quotes)', mutate: inject('about/index.html', '<div data-map="{}"></div>'), expect: /data-map outside the home pages/ },
   { name: 'legal name in the footer', mutate: edit('projects/index.html', (s) => s.replace('</footer>', 'Sylvode LLC</footer>')), expect: /in the footer/ },
   { name: 'legal name in body text', mutate: inject('projects/index.html', '<p>Sylvode LLC</p>'), expect: /in visible text outside the company panel/ },
   { name: 'About panel without the legal name', mutate: edit('about/index.html', (s) => s.replace(LEGAL_DD, '<dd itemprop="legalName">Sylvode</dd>')), expect: /lacks the visible legal name/ },
   { name: 'About panel removed', mutate: edit('about/index.html', (s) => s.replace('<div class="entity"', '<div class="entityx"')), expect: /company panel missing/ },
   { name: 'zh About panel without the city', mutate: edit('zh/about/index.html', (s) => s.replace('<dd>第比利斯</dd>', '<dd>其他</dd>')), expect: /registration city/ },
-  { name: 'note: in JS', mutate: appendJs(';var o={note:1};'), expect: /note.*catalogue data outside the client data contract/ },
-  { name: 'public:!1 in JS', mutate: appendJs(';var o={public:!1};'), expect: /public.*catalogue data outside the client data contract/ },
+  { name: 'note: in JS', mutate: appendJs(';var o={note:1};'), expect: /note.*catalogue data outside the client data contract/, map: 'on' },
+  { name: 'public:!1 in JS', mutate: appendJs(';var o={public:!1};'), expect: /public.*catalogue data outside the client data contract/, map: 'on' },
   { name: 'extra JS file', mutate: (d) => writeFileSync(join(d, '_astro', 'extra.AbCdEfGh.js'), ''), expect: /not in the allowlist/ },
-  { name: 'JS gzip budget', mutate: appendJs(`;var z="${Array.from({ length: 40000 }, (_, i) => ((i * 2654435761) >>> 0).toString(36)).join('')}";`), expect: /JavaScript is \d+ bytes gzip/ },
+  { name: 'JS gzip budget', mutate: appendJs(`;var z="${Array.from({ length: 40000 }, (_, i) => ((i * 2654435761) >>> 0).toString(36)).join('')}";`), expect: /JavaScript is \d+ bytes gzip/, map: 'on' },
   { name: 'file type not allowed', mutate: (d) => writeFileSync(join(d, 'notes.md'), 'x'), expect: /notes\.md: file type not allowed/ },
-  { name: 'base element', mutate: inject('about/index.html', '<base href="https://evil.example/">'), expect: /<base> element/ }
+  { name: 'base element', mutate: inject('about/index.html', '<base href="https://evil.example/">'), expect: /<base> element/ },
+  { name: 'three.js licence missing', mutate: (d) => rmSync(join(d, 'licenses', 'MIT-three.js.txt')), expect: /missing licenses\/MIT-three\.js\.txt/, map: 'on' }
+];
+
+// Home: the hero's projects panel links every project to its panel on the
+// Projects page; the product cards below it follow their switch.
+const home: Case[] = [
+  { name: 'hero row link without a target', mutate: edit('zh/projects/index.html', (s) => s.replace(' id="fenfa"', '')), expect: /hero row link \/zh\/projects\/#fenfa has no target/ },
+  { name: 'hero row missing', mutate: edit('index.html', (s) => s.replace(/<a class="brow" href="\/projects\/#prx-sd">/, '<a href="/projects/#prx-sd">')), expect: /hero projects panel links .*expected/ },
+  {
+    name: 'product card on home with the products off',
+    mutate: inject('index.html', '<a class="pcard" href="/projects/#fenfa">Fenfa</a>'),
+    expect: /product cards while the home products are off/,
+    products: 'off'
+  },
+  { name: 'product card missing on home', mutate: edit('zh/index.html', (s) => s.replace('<a class="pcard"', '<a class="pcardx"')), expect: /expected 7 product cards, found 6/, products: 'on' }
+];
+
+// A build with the family map off ships no script, no map data and no three.js
+// licence text; each of these brings one back.
+const mapOff: Case[] = [
+  {
+    name: 'module script on home with the map off',
+    mutate: inject('index.html', '<script type="module" src="/_astro/FamilyMap.astro_astro_type_script_index_0_lang.AbCdEfGh.js"></script>'),
+    expect: /executable script while the family map is off/,
+    map: 'off'
+  },
+  { name: 'data-map on home with the map off', mutate: inject('zh/index.html', '<figure class="mapfig" data-map="{}"></figure>'), expect: /data-map while the family map is off/, map: 'off' },
+  { name: 'JS file with the map off', mutate: (d) => writeFileSync(join(d, '_astro', 'flow-scene.AbCdEfGh.js'), ''), expect: /JavaScript while the family map is off/, map: 'off' },
+  { name: 'three.js licence with the map off', mutate: (d) => writeFileSync(join(d, 'licenses', 'MIT-three.js.txt'), 'MIT'), expect: /MIT-three\.js\.txt ships while the family map is off/, map: 'off' }
 ];
 
 const run = (dir: string) => spawnSync(process.execPath, [gate, dir], { encoding: 'utf8' });
@@ -136,8 +174,15 @@ test('gate: the clean build passes', { skip }, () => {
   assert.equal(r.status, 0, r.stderr);
 });
 
-for (const c of [...bypasses, ...regressions]) {
-  test(`gate fails: ${c.name}`, { skip }, () => {
+const skipFor = (c: Case) =>
+  skip ||
+  (c.map === 'on' && !showFamilyMap && 'needs a build with the family map (showFamilyMap is off)') ||
+  (c.map === 'off' && showFamilyMap && 'checks a build without the family map (showFamilyMap is on)') ||
+  (c.products === 'on' && !showHomeProducts && 'needs a build with the home product cards (showHomeProducts is off)') ||
+  (c.products === 'off' && showHomeProducts && 'checks a build without the home product cards (showHomeProducts is on)');
+
+for (const c of [...bypasses, ...regressions, ...home, ...mapOff]) {
+  test(`gate fails: ${c.name}`, { skip: skipFor(c) }, () => {
     const dir = mkdtempSync(join(tmpdir(), 'gate-case-'));
     try {
       cpSync(dist, dir, { recursive: true });

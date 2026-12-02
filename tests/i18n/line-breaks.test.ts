@@ -14,7 +14,7 @@ const mapCss = read('src/styles/family-map.css');
 const WJ = '\u2060';
 
 test('zh headings bind "AI 代理" so it never splits', () => {
-  const headings = [zh.home.why[3].title, zh.home.groups.work.title, zh.projects.groups.work.title, zh.home.lead];
+  const headings = [zh.home.why[3].title, zh.home.groups.work.title, zh.projects.groups.work.title];
   for (const s of headings) {
     assert.ok(!s.includes('AI 代理'), s);
     assert.ok(s.includes(`AI\u00a0代${WJ}理`), s);

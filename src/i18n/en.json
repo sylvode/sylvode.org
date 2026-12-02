@@ -35,7 +35,7 @@
     "description": "Open-source software developed and maintained by Sylvode for the systems a team depends on: conversation, planning and decisions, AI agents, networking, protection and app delivery. Each project runs on machines you control.",
     "h1": "Infrastructure a team runs, reads and controls.",
     "h1Mark": "controls",
-    "lead": "Sylvode develops and maintains open-source software for the systems a working team relies on: conversation, planning and decisions, AI agents, the network between machines, protection for hosts and web services, and delivery of app builds. Each project can be built from source and run on infrastructure you control. Where AI agents take part, they act under their own identity and within permissions a person grants.",
+    "lead": "Sylvode develops and maintains open-source software for the systems a working team relies on. Every project can be built from source and run on infrastructure you control.",
     "actionProjects": "See the projects",
     "actionAbout": "About Sylvode",
     "whyHeading": "What we do and why",

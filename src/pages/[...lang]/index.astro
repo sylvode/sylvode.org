@@ -1,10 +1,10 @@
 ---
 import Base from '@/layouts/Base.astro';
-import FamilyMap from '@/components/FamilyMap.astro';
-import FamilyTour from '@/components/FamilyTour.astro';
 import ProductIcon from '@/components/ProductIcon.astro';
-import { projects, relations, groupOrder, tour, type Group } from '@/config/projects';
-import { captionText, resolveTour } from '@/components/family-map/tour.ts';
+// The family map section; with `showFamilyMap` off, astro.config.mjs resolves
+// this to an empty component, so the map's script is not even bundled.
+import HomeFamilyMap from '@home/family-map';
+import { projects, relations, groupOrder, showFamilyMap, showHomeProducts, type Group } from '@/config/projects';
 import { relationChain, relationKey, rowSpans } from '@/components/family-map/geometry.ts';
 import { getDictionary, localeFromParam, localePath, localeStaticPaths } from '@/i18n';
 
@@ -41,10 +41,6 @@ const rails = chain.links.map((l) => {
   return { dir: l.dir, label };
 });
 
-// The family map's guided tour: one caption per step, from the dictionary.
-const tourSteps = resolveTour(projects, relations, tour);
-const tourCaptions = tourSteps.map((s) => captionText(t, s.caption));
-
 // The four principle glyphs, in the order of home.why:
 // run (a solid machine of your own), read (a slab whose hidden edges show),
 // keep (data inside your boundary), agents (two parties on the same wire).
@@ -63,7 +59,7 @@ const glyphs = ['run', 'read', 'keep', 'agents'];
           <a class="btn" href={localePath(locale, '/about/')}>{h.actionAbout}</a>
         </div>
       </div>
-      <div class="hero-stage" aria-hidden="true">
+      <div class="hero-stage">
         <div class="scene">
           <div class="p-board board">
             <p class="tt">{t.nav.projects.toLocaleLowerCase(locale)}</p>
@@ -72,11 +68,11 @@ const glyphs = ['run', 'read', 'keep', 'agents'];
                 <div class="bgrp">
                   <p class={`bgroup ${g.id}`}>{h.groups[g.id].title}</p>
                   {g.items.map((p) => (
-                    <div class="brow">
+                    <a class="brow" href={`${projectsPath}#${p.id}`}>
                       <ProductIcon id={p.id} />
                       <b>{p.name}</b>
                       <span class={jobClass(p.group)}>{jobs[p.textKey]}</span>
-                    </div>
+                    </a>
                   ))}
                 </div>
               ))
@@ -84,7 +80,7 @@ const glyphs = ['run', 'read', 'keep', 'agents'];
           </div>
           {
             chain.links.length > 0 && (
-              <div class="p-rel rel">
+              <div class="p-rel rel" aria-hidden="true">
                 {chain.members.map((p, i) => (
                   <>
                     {i > 0 && <p class={`rail ${rails[i - 1].dir}`}>{rails[i - 1].label}</p>}
@@ -153,62 +149,41 @@ const glyphs = ['run', 'read', 'keep', 'agents'];
     </div>
   </section>
 
-  <section class="band" aria-labelledby="map-title">
-    <div class="wrap mapgrid">
-      <div class="head">
-        <h2 id="map-title">{h.mapHeading}</h2>
-        <p class="lead">{h.mapLead}</p>
-        <FamilyTour
-          id="fm-tour"
-          label={h.map.tour.label}
-          captions={tourCaptions}
-          pause={h.map.tour.pause}
-          play={h.map.tour.play}
-          pauseShort={h.map.tour.pauseShort}
-          playShort={h.map.tour.playShort}
-        />
-      </div>
-      <FamilyMap
-        projects={projects}
-        relations={relations}
-        groupOrder={groupOrder}
-        heading={h.mapHeading}
-        copy={h.map}
-        locale={locale}
-        tour="fm-tour"
-        steps={tourSteps}
-      />
-    </div>
-  </section>
+  {showFamilyMap && <HomeFamilyMap locale={locale} />}
 
-  <div class="band tone">
-    <div class="wrap hgroups">
-      {
-        groups.map((g) => {
-          const s = rowSpans(g.items.length);
-          return (
-            <section aria-labelledby={`home-${g.id}`}>
-              <div class="ghead">
-                <h2 id={`home-${g.id}`}>{h.groups[g.id].title}</h2>
-                <p>{h.groups[g.id].lead}</p>
-              </div>
-              <ul class="pgrid">
-                {g.items.map((p, i) => (
-                  <li class={`s${s[i]}`}>
-                    <a class="pcard" href={`${projectsPath}#${p.id}`}>
-                      <ProductIcon id={p.id} />
-                      <h3>{p.name}</h3>
-                      <span class={jobClass(p.group)}>{jobs[p.textKey]}</span>
-                      <p>{items[p.textKey].role}</p>
-                      <span class="go">{h.groups.linkLabel}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })
-      }
-    </div>
-  </div>
+  {/* The home page's product groups. Bands alternate: with the family map off, they follow the toned Why band. */}
+  {
+    showHomeProducts && (
+      <div class={showFamilyMap ? 'band tone' : 'band'}>
+        <div class="wrap hgroups">
+          {
+            groups.map((g) => {
+              const s = rowSpans(g.items.length);
+              return (
+                <section aria-labelledby={`home-${g.id}`}>
+                  <div class="ghead">
+                    <h2 id={`home-${g.id}`}>{h.groups[g.id].title}</h2>
+                    <p>{h.groups[g.id].lead}</p>
+                  </div>
+                  <ul class="pgrid">
+                    {g.items.map((p, i) => (
+                      <li class={`s${s[i]}`}>
+                        <a class="pcard" href={`${projectsPath}#${p.id}`}>
+                          <ProductIcon id={p.id} />
+                          <h3>{p.name}</h3>
+                          <span class={jobClass(p.group)}>{jobs[p.textKey]}</span>
+                          <p>{items[p.textKey].role}</p>
+                          <span class="go">{h.groups.linkLabel}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })
+          }
+        </div>
+      </div>
+    )
+  }
 </Base>

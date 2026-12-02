@@ -8,9 +8,14 @@ The site has 11 pages: home, About, Projects, Privacy and Terms in English
 (`/`) and Chinese (`/zh/`), plus a bilingual 404 page. It also publishes
 `/.well-known/security.txt` and a sitemap.
 
-The only client JavaScript is the animated family map on the two home pages:
-one same-origin module script and the three.js chunk it loads. Without
-JavaScript, WebGL 2 or with reduced motion, the map stays a static drawing.
+The family map section of the home page is off by default: `showFamilyMap`
+in `src/config/projects.ts` is a build-time switch. Off, the site ships no
+JavaScript. On, the home pages show the animated family map: one same-origin
+module script and the three.js chunk it loads (without JavaScript, WebGL 2 or
+with reduced motion, the map stays a static drawing).
+`showHomeProducts` in the same file switches the product groups on the home
+page, also off by default: the hero's projects panel links each project to its
+panel on the Projects page, which always lists every project.
 
 ## Requirements
 
@@ -32,11 +37,12 @@ npm run dev        # development server
 `scripts/check-dist.mjs`, which parses every shipped markup file
 (`scripts/html-tokens.mjs`) and fails the build on, among others:
 
-- any script other than the family map's entry module on the home pages and
-  the scene chunk it imports, inline scripts, event handler attributes,
+- with the family map off, any script, JavaScript file or `data-map`; with it
+  on, any script other than the map's entry module on the home pages and the
+  scene chunk it imports; inline scripts, event handler attributes,
   `javascript:` URLs, `srcdoc`, frames, objects and `<base>`;
 - resources from other hosts or `data:` URLs in HTML and CSS, and `@import`;
-- client data outside the family map's contract: the home figure's
+- with the family map on, client data outside its contract: the home figure's
   `data-map` attribute must hold exactly the catalogue's products, groups and
   public relations (`src/config/projects.ts`) with allowlisted keys, and no
   shipped script may carry relation data of its own;
@@ -46,10 +52,15 @@ npm run dev        # development server
 - the legal name outside the About company panel, Privacy and Terms, or an
   About page whose panel does not visibly show the legal name, country and
   city;
+- a hero projects panel on a home page that does not link every project to
+  its panel on the Projects page, or product cards on a home page that do not
+  follow `showHomeProducts`;
 - JavaScript or CSS over its size budget.
 
 `tests/gate/gate-cases.test.ts` runs the gate against mutated copies of
-`dist/` to show each rule failing; run `npm test` after `npm run build`.
+`dist/` to show each rule failing; run `npm test` after `npm run build`. The
+cases about the map's script and data run against a build with the map on and
+are skipped otherwise.
 
 ## Entity slots
 
@@ -130,4 +141,5 @@ Third-party files shipped with the site, with their license texts served from
 
 - Hanken Grotesk and JetBrains Mono fonts: SIL Open Font License 1.1
   (`OFL-HankenGrotesk.txt`, `OFL-JetBrainsMono.txt`);
-- three.js r187, used by the animated family map: MIT (`MIT-three.js.txt`).
+- three.js r187, used by the animated family map: MIT (`MIT-three.js.txt`;
+  shipped only when the family map is on).

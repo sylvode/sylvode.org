@@ -1,0 +1,51 @@
+---
+// The home page's family map section: heading, lead, the guided tour's
+// captions and the map figure (with its module script). Rendered only when
+// `showFamilyMap` in src/config/projects.ts is on; the home page loads this
+// file only then, so a build with the switch off ships no JavaScript.
+import FamilyMap from '@/components/FamilyMap.astro';
+import FamilyTour from '@/components/FamilyTour.astro';
+import { projects, relations, groupOrder, tour } from '@/config/projects';
+import { captionText, resolveTour } from '@/components/family-map/tour.ts';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const h = t.home;
+
+// The family map's guided tour: one caption per step, from the dictionary.
+const tourSteps = resolveTour(projects, relations, tour);
+const tourCaptions = tourSteps.map((s) => captionText(t, s.caption));
+---
+
+<section class="band" aria-labelledby="map-title">
+  <div class="wrap mapgrid">
+    <div class="head">
+      <h2 id="map-title">{h.mapHeading}</h2>
+      <p class="lead">{h.mapLead}</p>
+      <FamilyTour
+        id="fm-tour"
+        label={h.map.tour.label}
+        captions={tourCaptions}
+        pause={h.map.tour.pause}
+        play={h.map.tour.play}
+        pauseShort={h.map.tour.pauseShort}
+        playShort={h.map.tour.playShort}
+      />
+    </div>
+    <FamilyMap
+      projects={projects}
+      relations={relations}
+      groupOrder={groupOrder}
+      heading={h.mapHeading}
+      copy={h.map}
+      locale={locale}
+      tour="fm-tour"
+      steps={tourSteps}
+    />
+  </div>
+</section>

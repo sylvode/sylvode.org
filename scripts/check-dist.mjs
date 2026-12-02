@@ -9,7 +9,7 @@ import { attr, classes, elements, normalizeText, parseTree, textOf } from './htm
 // catalogue it was built from.
 import { parseMapData } from '../src/components/family-map/map-data.ts';
 import { entity } from '../src/config/entity.ts';
-import { groupOrder, projects, relations } from '../src/config/projects.ts';
+import { groupOrder, projects, relations, showFamilyMap, showHomeProducts } from '../src/config/projects.ts';
 
 const dist = process.argv[2] ? resolve(process.argv[2]) : new URL('../dist/', import.meta.url).pathname;
 const SITE_HOST = 'sylvode.org';
@@ -48,7 +48,9 @@ const markupFiles = files.filter((f) => MARKUP_EXT.has(extname(f).toLowerCase())
 
 // Home pages: /index.html (default locale) and /<code>/index.html for every
 // other locale enabled in src/i18n/locales.ts; exactly these may carry the
-// family map's module script.
+// family map's module script. The family map is a build-time switch
+// (`showFamilyMap`, src/config/projects.ts): with it off, the site ships no
+// JavaScript at all, no `data-map` and no three.js licence text.
 const localeSrc = readFileSync(new URL('../src/i18n/locales.ts', import.meta.url), 'utf8');
 const LOCALES = [...(localeSrc.match(/export const locales = \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map((m) => m[1]);
 const DEFAULT_LOCALE = localeSrc.match(/defaultLocale: Locale = '([a-z-]+)'/)?.[1];
@@ -70,10 +72,13 @@ const scriptEntries = new Set();
 // home pages' one module script) and the scene chunk it imports (three.js).
 // Any other file, or a second file in a role, fails: a new dependency or a
 // split chunk is a reviewed change to this list, not a silent addition.
-const SCRIPT_ROLES = [
-  { role: 'family map entry', re: /^\/_astro\/FamilyMap\.astro_astro_type_script_index_0_lang\.[\w-]{8}\.js$/, entry: true },
-  { role: 'family map scene', re: /^\/_astro\/flow-scene\.[\w-]{8}\.js$/, entry: false }
-];
+const SCRIPT_ROLES = showFamilyMap
+  ? [
+      { role: 'family map entry', re: /^\/_astro\/FamilyMap\.astro_astro_type_script_index_0_lang\.[\w-]{8}\.js$/, entry: true },
+      { role: 'family map scene', re: /^\/_astro\/flow-scene\.[\w-]{8}\.js$/, entry: false }
+    ]
+  : [];
+const MAP_OFF = 'the family map is off (showFamilyMap in src/config/projects.ts)';
 // Total JavaScript, gzip level 9. three.js is most of it; about 5% headroom.
 const JS_GZIP_BUDGET = 145_000;
 
@@ -249,6 +254,7 @@ for (const file of markupFiles) {
       continue;
     }
     executableScripts++;
+    if (!showFamilyMap) problems.push(`${rel}: executable script while ${MAP_OFF}`);
     if (s === undefined) { problems.push(`${rel}: inline script`); continue; }
     if (body.trim()) problems.push(`${rel}: script with both src and inline code`);
     if (type !== 'module') problems.push(`${rel}: script ${s} is not type="module"`);
@@ -259,18 +265,37 @@ for (const file of markupFiles) {
     scriptEntries.add(s);
   }
   if (!isHtml) continue;
-  if (isHome && modules !== 1) problems.push(`${rel}: expected exactly 1 module script on the home page, found ${modules}`);
+  if (isHome && showFamilyMap && modules !== 1) problems.push(`${rel}: expected exactly 1 module script on the home page, found ${modules}`);
 
   // The family map's data (map-data.ts): exactly one data-map attribute on
   // each home page, on the map figure, nowhere else; whatever the quoting.
   const holders = els.flatMap((e) => e.attrs.filter((a) => a.name === 'data-map').map((a) => ({ el: e, a })));
   if (!isHome && holders.length) problems.push(`${rel}: data-map outside the home pages`);
-  if (isHome) {
+  if (!showFamilyMap && holders.length) problems.push(`${rel}: data-map while ${MAP_OFF}`);
+  if (isHome && showFamilyMap) {
     if (holders.length !== 1) problems.push(`${rel}: expected exactly 1 data-map, found ${holders.length}`);
     for (const { el } of holders) if (el.name !== 'figure' || !classes(el).includes('mapfig')) problems.push(`${rel}: data-map on <${el.name}> other than figure.mapfig`);
     if (els.filter((e) => e.name === 'figure' && classes(e).includes('mapfig')).length !== 1) problems.push(`${rel}: expected exactly 1 figure.mapfig`);
   }
   for (const { a } of holders) checkMapData(rel, a.value);
+
+  // Home: the hero's projects panel links each project to its panel on the
+  // Projects page; the product cards below it are a build-time switch
+  // (`showHomeProducts`, src/config/projects.ts), one card per project when on.
+  if (isHome) {
+    const rows = els.filter((e) => e.name === 'a' && classes(e).includes('brow'));
+    const want = projects.map((p) => p.id);
+    const got = rows.map((e) => (attr(e, 'href') ?? '').split('#')[1] ?? '');
+    if (!same(got, want)) problems.push(`${rel}: hero projects panel links ${got.join(', ')}, expected ${want.join(', ')}`);
+    for (const e of rows) {
+      const [path, id] = (attr(e, 'href') ?? '').split('#');
+      const target = join(dist, path.replace(/^\//, ''), 'index.html');
+      if (!existsSync(target) || !new RegExp(`\\sid=["']?${id}["'\\s>]`).test(readFileSync(target, 'utf8'))) problems.push(`${rel}: hero row link ${attr(e, 'href')} has no target`);
+    }
+    const cards = els.filter((e) => e.name === 'a' && classes(e).includes('pcard')).length;
+    if (showHomeProducts && cards !== projects.length) problems.push(`${rel}: expected ${projects.length} product cards, found ${cards}`);
+    if (!showHomeProducts && cards) problems.push(`${rel}: product cards while the home products are off (showHomeProducts in src/config/projects.ts)`);
+  }
 
   if (els.some((e) => e.name === 'style' || e.attrs.some((a) => a.name === 'style'))) problems.push(`${rel}: inline style (blocked by CSP)`);
 
@@ -358,10 +383,14 @@ for (const file of markupFiles) {
 
 // Fonts, licences, CSS budget, remote URLs in CSS.
 for (const f of ['fonts/hanken-grotesk-latin-wght.woff2', 'fonts/jetbrains-mono-latin-500.woff2',
-  'licenses/OFL-HankenGrotesk.txt', 'licenses/OFL-JetBrainsMono.txt', 'licenses/MIT-three.js.txt', 'icons/arrow-up-right.svg', 'icons/arrow-right.svg',
+  'licenses/OFL-HankenGrotesk.txt', 'licenses/OFL-JetBrainsMono.txt', 'icons/arrow-up-right.svg', 'icons/arrow-right.svg',
   'favicon.svg', 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og.png', 'site.webmanifest']) {
   if (!existsSync(join(dist, f))) problems.push(`missing ${f}`);
 }
+// The three.js licence text ships exactly when three.js does.
+const THREE_LICENCE = 'licenses/MIT-three.js.txt';
+if (showFamilyMap && !existsSync(join(dist, THREE_LICENCE))) problems.push(`missing ${THREE_LICENCE}`);
+if (!showFamilyMap && existsSync(join(dist, THREE_LICENCE))) problems.push(`${THREE_LICENCE} ships while ${MAP_OFF}`);
 // The CSS budgets are a tripwire against unreviewed growth, not a target to
 // trim to: raising them is a recorded decision, never a reason to drop focus,
 // outline or reduced-motion rules.
@@ -394,6 +423,7 @@ for (const f of jsFiles) {
   const src = js.toString('utf8');
   if (/\beval\s*\(|\bnew\s+Function\s*\(|\bFunction\s*\(\s*["'`]/.test(src)) problems.push(`${rel}: eval or Function constructor`);
   if (/\bimportScripts\b|new\s+(?:Shared)?Worker\s*\(/.test(src)) problems.push(`${rel}: worker (not allowed by the CSP)`);
+  if (!showFamilyMap) problems.push(`${rel}: JavaScript while ${MAP_OFF}`);
   const roles = SCRIPT_ROLES.filter((r) => r.re.test(rel));
   if (roles.length !== 1) problems.push(`${rel}: JavaScript file not in the allowlist (scripts/check-dist.mjs SCRIPT_ROLES)`);
   const plain = jsUnescape(src);

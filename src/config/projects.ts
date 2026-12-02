@@ -138,3 +138,11 @@ export const tour: TourStep[] = [
   { introduces: [], flows: ['openprxRamflux'], caption: 'home.map.edge.openprxRamflux' },
   { introduces: ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa'], flows: [], caption: 'home.map.tour.infra' }
 ];
+
+// Optional home page sections, switched at build time. The family map
+// section (with its module script and the three.js chunk) is off by default,
+// and so are the product groups on the home page: the hero's projects panel
+// links to the Projects page, which always lists every project.
+// scripts/check-dist.mjs reads the same switches.
+export const showFamilyMap: boolean = false;
+export const showHomeProducts: boolean = false;
