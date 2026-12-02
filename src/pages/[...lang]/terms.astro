@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import { entity, filled, SITE_POLICY_DATE } from '@/config/entity';
+import { getDictionary, localeFromParam, localePath, localeStaticPaths } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+const locale = localeFromParam(Astro.params.lang);
+const t = getDictionary(locale);
+const m = t.terms;
+const [cBefore, cAfter] = m.contentText.split(m.contentLink);
+const law = filled(entity.governingLaw) ? entity.governingLaw : m.lawDefault;
+---
+
+<Base locale={locale} title={m.title} description={m.description} path="/terms/">
+  <div class="page">
+    <article class="legal c8">
+      <h1>{m.h1}</h1>
+      <p class="updated">{m.updated} {SITE_POLICY_DATE}</p>
+      <p>{m.intro}</p>
+      <h2>{m.licensesHeading}</h2>
+      <p>{m.licensesText}</p>
+      <h2>{m.contentHeading}</h2>
+      <p>
+        {cBefore}<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">{m.contentLink}</a>{cAfter}
+      </p>
+      <h2>{m.namesHeading}</h2>
+      <p>{m.namesText}</p>
+      <h2>{m.warrantyHeading}</h2>
+      <p>{m.warrantyText}</p>
+      <h2>{m.liabilityHeading}</h2>
+      <p>{m.liabilityText}</p>
+      <h2>{m.lawHeading}</h2>
+      <p>{law}</p>
+      <h2>{m.contactHeading}</h2>
+      <p><a href={localePath(locale, '/about/')}>{m.contactText}</a></p>
+    </article>
+  </div>
+</Base>

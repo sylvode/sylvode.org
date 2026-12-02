@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getDictionary, defaultLocale, locales, localePath, localeTags } from '@/i18n';
+
+// Cloudflare serves this one file for every missing path, so the page cannot know the
+// visitor's locale. It shows the default language, then a short block per other locale.
+const locale = defaultLocale;
+const n = getDictionary(locale).notFound;
+const others = locales.filter((l) => l !== defaultLocale);
+---
+
+<Base locale={locale} title={n.title} path="/404.html" switchPath="/" noindex>
+  <div class="page">
+    <header class="page-head c8">
+      <p class="eyebrow" aria-hidden="true">404</p>
+      <h1>{n.h1}</h1>
+      <p class="lead">{n.text}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href={localePath(locale, '/')}>{n.home}</a>
+        <a class="btn" href={localePath(locale, '/projects/')}>{n.projects}</a>
+        <a class="btn" href={localePath(locale, '/about/')}>{n.about}</a>
+      </div>
+    </header>
+    {
+      others.map((l) => {
+        const o = getDictionary(l).notFound;
+        return (
+          <section class="sec c8" lang={localeTags[l].lang}>
+            <h2 class="sec-title">{o.h1}</h2>
+            <p class="lead">{o.text}</p>
+            <div class="cta">
+              <a class="btn" href={localePath(l, '/')}>{o.home}</a>
+              <a class="btn" href={localePath(l, '/projects/')}>{o.projects}</a>
+              <a class="btn" href={localePath(l, '/about/')}>{o.about}</a>
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Mark from './Mark.astro';
+
+interface Props {
+  locale: Locale;
+  current?: string;
+  path: string; // target path for the language switcher, without locale prefix
+}
+const { locale, current, path } = Astro.props;
+const t = getDictionary(locale);
+const links = [
+  { key: 'projects', href: localePath(locale, '/projects/'), label: t.nav.projects },
+  { key: 'about', href: localePath(locale, '/about/'), label: t.nav.about }
+];
+---
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href={localePath(locale, '/')} aria-label={t.nav.home}>
+      <Mark />
+      <span class="word">{t.site.name}</span>
+    </a>
+    <nav class="nav" aria-label={t.nav.label}>
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <LanguageSwitcher locale={locale} path={path} />
+  </div>
+</header>

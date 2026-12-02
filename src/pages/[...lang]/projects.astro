@@ -1,0 +1,43 @@
+---
+import Base from '@/layouts/Base.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { projects, groupOrder } from '@/config/projects';
+import { getDictionary, localeFromParam, localeStaticPaths } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+const locale = localeFromParam(Astro.params.lang);
+const t = getDictionary(locale);
+const p = t.projects;
+---
+
+<Base locale={locale} title={p.title} description={p.description} path="/projects/" current="projects">
+  <div class="page">
+    <header class="page-head display c8">
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+      <p class="maturity">{p.maturity}</p>
+    </header>
+    {
+      groupOrder.map((g) => {
+        const items = projects.filter((x) => x.group === g);
+        return (
+          items.length > 0 && (
+            <section class="grp" id={`group-${g}`} aria-labelledby={`group-${g}-title`}>
+              <div class="gh">
+                <h2 id={`group-${g}-title`}>{p.groups[g].title}</h2>
+                <p>{p.groups[g].lead}</p>
+              </div>
+              <div class={g === 'infra' ? 'prods half' : 'prods'}>
+                {items.map((project) => (
+                  <ProjectCard project={project} locale={locale} />
+                ))}
+              </div>
+            </section>
+          )
+        );
+      })
+    }
+  </div>
+</Base>

@@ -1,0 +1,105 @@
+---
+import '@/styles/global.css';
+import { entity, filled } from '@/config/entity';
+import { getDictionary, locales, localePath, defaultLocale, localeTags, type Locale } from '@/i18n';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  path: string; // page path without locale prefix, e.g. '/about/'
+  current?: string; // nav key
+  noindex?: boolean;
+  switchPath?: string; // target path for the language switcher (defaults to path)
+  bare?: boolean; // the page lays out its own full-width sections (home)
+}
+const { locale, title, description, path, current, noindex, switchPath, bare } = Astro.props;
+const t = getDictionary(locale);
+const desc = description ?? t.site.defaultDescription;
+const canonical = new URL(localePath(locale, path), entity.website).href;
+const ogImage = new URL('/og.png', entity.website).href;
+
+const sameAs = ['https://github.com/openprx'];
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: t.site.name,
+  legalName: entity.legalName,
+  url: entity.website,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: entity.city,
+    addressCountry: 'GE',
+    ...(filled(entity.legalAddress) ? { streetAddress: entity.legalAddress } : {})
+  },
+  sameAs
+};
+if (filled(entity.registrationId)) jsonLd.taxID = entity.registrationId;
+if (filled(entity.email)) jsonLd.email = entity.email;
+if (filled(entity.phone)) jsonLd.telephone = entity.phone;
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={localeTags[locale].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      locales.length > 1 && !noindex &&
+        locales.map((l) => (
+          <link rel="alternate" hreflang={localeTags[l].lang} href={new URL(localePath(l, path), entity.website).href} />
+        ))
+    }
+    {
+      locales.length > 1 && !noindex && (
+        <link rel="alternate" hreflang="x-default" href={new URL(localePath(defaultLocale, path), entity.website).href} />
+      )
+    }
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={localeTags[locale].og} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={localeTags[l].og} />)}
+    <meta property="og:site_name" content={t.site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.site.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.site.ogImageAlt} />
+    <script type="application/ld+json" set:html={jsonLdText} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{t.site.skipLink}</a>
+    <SiteHeader locale={locale} current={current} path={switchPath ?? path} />
+    <main id="content" class={bare ? 'bare' : undefined}>
+      {
+        bare ? (
+          <slot />
+        ) : (
+          <div class="wrap">
+            <slot />
+          </div>
+        )
+      }
+    </main>
+    <SiteFooter locale={locale} path={switchPath ?? path} />
+  </body>
+</html>

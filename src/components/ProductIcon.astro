@@ -1,0 +1,19 @@
+---
+// A product's pictogram: its slab and solids exactly as the family map draws
+// them, so the hero board, the relation card and the
+// home cards show what each product does in the map's own language.
+// Decorative: the product name always follows as text.
+import '@/styles/family-map.css';
+import { productIcon } from './family-map/geometry.ts';
+
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: cls } = Astro.props;
+const icon = productIcon(id);
+---
+
+<svg class:list={['fm', 'picon', cls]} viewBox={`0 0 ${icon.width} ${icon.height}`} aria-hidden="true" focusable="false">
+  {icon.elements.map((e) => e.tag === 'path' && <path class={e.cls} d={e.d} />)}
+</svg>

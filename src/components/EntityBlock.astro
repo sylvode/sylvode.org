@@ -1,0 +1,86 @@
+---
+import { entity, filled } from '@/config/entity';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const L = t.about.labels;
+const V = t.entity.values;
+const hasRegister = filled(entity.legalAddress) || filled(entity.registrationId);
+---
+
+<div class="entity" itemscope itemtype="https://schema.org/Organization">
+  <h2 class="eyebrow">{t.about.companyHeading}</h2>
+  <dl>
+    <div>
+      <dt>{L.legalName}</dt>
+      <dd itemprop="legalName">{entity.legalName}</dd>
+    </div>
+    <div>
+      <dt>{L.legalForm}</dt>
+      <dd>{V.legalForm}</dd>
+    </div>
+    <div>
+      <dt>{L.country}</dt>
+      <dd>{filled(t.site.countryNote) ? `${V.country} ${t.site.countryNote}` : V.country}</dd>
+    </div>
+    <div>
+      <dt>{L.city}</dt>
+      <dd>{V.city}</dd>
+    </div>
+    {
+      filled(entity.legalAddress) && (
+        <div>
+          <dt>{L.address}</dt>
+          <dd itemprop="address">{entity.legalAddress}</dd>
+        </div>
+      )
+    }
+    {
+      filled(entity.registrationId) && (
+        <div>
+          <dt>{L.id}</dt>
+          <dd class="mono" itemprop="taxID">{entity.registrationId}</dd>
+        </div>
+      )
+    }
+    {
+      filled(entity.email) && (
+        <div>
+          <dt>{L.email}</dt>
+          <dd class="mono">
+            <a itemprop="email" href={`mailto:${entity.email}`}>{entity.email}</a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      filled(entity.securityEmail) && (
+        <div>
+          <dt>{L.security}</dt>
+          <dd class="mono">
+            <a href={`mailto:${entity.securityEmail}`}>{entity.securityEmail}</a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      filled(entity.phone) && (
+        <div>
+          <dt>{L.phone}</dt>
+          <dd class="mono">
+            <a itemprop="telephone" href={`tel:${entity.phone}`}>{entity.phone}</a>
+          </dd>
+        </div>
+      )
+    }
+    <div>
+      <dt>{L.website}</dt>
+      <dd class="mono"><a itemprop="url" href={entity.website}>{new URL(entity.website).host}</a></dd>
+    </div>
+  </dl>
+</div>
+{hasRegister && <p class="fnote">{t.about.registerNote}</p>}

@@ -1,0 +1,77 @@
+---
+import Base from '@/layouts/Base.astro';
+import EntityBlock from '@/components/EntityBlock.astro';
+import { entity, filled } from '@/config/entity';
+import { getDictionary, localeFromParam, localeStaticPaths } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+const locale = localeFromParam(Astro.params.lang);
+const t = getDictionary(locale);
+const a = t.about;
+const orgs = (
+  [
+    ['openprx', 'https://github.com/openprx'],
+    ['ramfluxhq', 'https://github.com/ramfluxhq'],
+    ['fluxpeer', 'https://github.com/fluxpeer']
+  ] as const
+).map(([key, href]) => {
+  const [name, members] = a.sourceOrgs[key].split(' — ');
+  return { name, members, href };
+});
+---
+
+<Base locale={locale} title={a.title} description={a.description} path="/about/" current="about">
+  <div class="page">
+    <header class="page-head c8">
+      <h1>{a.h1}</h1>
+      <p class="lead">{a.p1}</p>
+      <p class="body-text">{a.p2}</p>
+    </header>
+    <aside class="about-side">
+      <EntityBlock locale={locale} />
+    </aside>
+    <div class="about-main">
+      <section class="sec">
+        <h2 class="sec-title">{a.whyHeading}</h2>
+        <p>{a.whyText1}</p>
+        <p>{a.whyText2}</p>
+      </section>
+      <section class="sec">
+        <h2 class="sec-title">{a.runHeading}</h2>
+        <p>{a.runText}</p>
+      </section>
+      <section class="sec" id="source">
+        <h2 class="sec-title">{a.sourceHeading}</h2>
+        <p>{a.sourceText}</p>
+        <ul class="rows">
+          {
+            orgs.map((o) => (
+              <li>
+                <a href={o.href} rel="noopener">
+                  <span class="n mono">{o.name}</span>
+                  <span class="p">{o.members}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      {
+        filled(entity.securityEmail) && (
+          <section class="sec" id="security" aria-labelledby="security-title">
+            <h2 class="sec-title" id="security-title">{a.securityHeading}</h2>
+            <p>
+              {a.securityBefore} <a class="mono" href={`mailto:${entity.securityEmail}`}>{entity.securityEmail}</a>{a.securityAfter}
+            </p>
+          </section>
+        )
+      }
+      <section class="sec">
+        <h2 class="sec-title">{a.licensesHeading}</h2>
+        <p>{a.licensesText}</p>
+      </section>
+    </div>
+  </div>
+</Base>

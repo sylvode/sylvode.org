@@ -1,0 +1,214 @@
+---
+import Base from '@/layouts/Base.astro';
+import FamilyMap from '@/components/FamilyMap.astro';
+import FamilyTour from '@/components/FamilyTour.astro';
+import ProductIcon from '@/components/ProductIcon.astro';
+import { projects, relations, groupOrder, tour, type Group } from '@/config/projects';
+import { captionText, resolveTour } from '@/components/family-map/tour.ts';
+import { relationChain, relationKey, rowSpans } from '@/components/family-map/geometry.ts';
+import { getDictionary, localeFromParam, localePath, localeStaticPaths } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+const locale = localeFromParam(Astro.params.lang);
+const t = getDictionary(locale);
+const h = t.home;
+const projectsPath = localePath(locale, '/projects/');
+
+// The headline's one highlighted word is named in the
+// dictionary, so each translation marks its own word.
+const markAt = h.h1.lastIndexOf(h.h1Mark);
+if (!h.h1Mark || markAt < 0) throw new Error(`home.h1Mark "${h.h1Mark}" does not occur in home.h1`);
+const h1Before = h.h1.slice(0, markAt);
+const h1After = h.h1.slice(markAt + h.h1Mark.length);
+
+const groups = groupOrder
+  .map((g) => ({ id: g, items: projects.filter((p) => p.group === g) }))
+  .filter((g) => g.items.length > 0);
+const jobs = h.map.job as Record<string, string>;
+const items = t.projects.items as Record<string, { role: string; text: string }>;
+const jobClass = (g: Group) => (g === 'infra' ? 'job infra' : 'job');
+
+// Hero relation card: the public relations as one chain, in the order the
+// family map draws them; each rail says which way it runs.
+const chain = relationChain(projects, relations, groupOrder);
+const edgeLabels = h.map.edgeLabel as Record<string, string>;
+const rails = chain.links.map((l) => {
+  const key = relationKey(l.relation);
+  const label = edgeLabels[key];
+  if (!label) throw new Error(`missing dictionary key home.map.edgeLabel.${key}`);
+  return { dir: l.dir, label };
+});
+
+// The family map's guided tour: one caption per step, from the dictionary.
+const tourSteps = resolveTour(projects, relations, tour);
+const tourCaptions = tourSteps.map((s) => captionText(t, s.caption));
+
+// The four principle glyphs, in the order of home.why:
+// run (a solid machine of your own), read (a slab whose hidden edges show),
+// keep (data inside your boundary), agents (two parties on the same wire).
+const glyphs = ['run', 'read', 'keep', 'agents'];
+---
+
+<Base locale={locale} title={h.title} description={h.description} path="/" bare>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{t.site.communityName}</p>
+        <h1>{h1Before}<em>{h.h1Mark}</em>{h1After}</h1>
+        <p class="sub">{h.lead}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={projectsPath}>{h.actionProjects}</a>
+          <a class="btn" href={localePath(locale, '/about/')}>{h.actionAbout}</a>
+        </div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="scene">
+          <div class="p-board board">
+            <p class="tt">{t.nav.projects.toLocaleLowerCase(locale)}</p>
+            {
+              groups.map((g) => (
+                <div class="bgrp">
+                  <p class={`bgroup ${g.id}`}>{h.groups[g.id].title}</p>
+                  {g.items.map((p) => (
+                    <div class="brow">
+                      <ProductIcon id={p.id} />
+                      <b>{p.name}</b>
+                      <span class={jobClass(p.group)}>{jobs[p.textKey]}</span>
+                    </div>
+                  ))}
+                </div>
+              ))
+            }
+          </div>
+          {
+            chain.links.length > 0 && (
+              <div class="p-rel rel">
+                {chain.members.map((p, i) => (
+                  <>
+                    {i > 0 && <p class={`rail ${rails[i - 1].dir}`}>{rails[i - 1].label}</p>}
+                    <p class="rnode">
+                      <ProductIcon id={p.id} />
+                      {p.name}
+                    </p>
+                  </>
+                ))}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tone" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="why-title">{h.whyHeading}</h2>
+      </div>
+      <ul class="bento">
+        {
+          h.why.map((w, i) => (
+            <li class="cell">
+              <svg class="glyph" viewBox="0 4 96 84" aria-hidden="true" focusable="false">
+                {glyphs[i] === 'run' && (
+                  <>
+                    <path class="g-ink" d="M48 18L78 35L48 52L18 35Z" />
+                    <path class="g-line" d="M48 18L78 35L48 52L18 35Z" />
+                    <path class="g-line" d="M18 35V53L48 70L78 53V35M48 52V70" />
+                  </>
+                )}
+                {glyphs[i] === 'read' && (
+                  <>
+                    <path class="g-line" d="M48 18L78 35L48 52L18 35Z" />
+                    <path class="g-line" d="M18 35V53L48 70L78 53V35M48 52V70" />
+                    <path class="g-line g-dash" d="M18 53L48 36L78 53M48 36V18" />
+                  </>
+                )}
+                {glyphs[i] === 'keep' && (
+                  <>
+                    <path class="g-line g-zone" d="M48 6L92 31V61L48 86L4 61V31Z" />
+                    <path class="g-line" d="M48 18L78 35L48 52L18 35Z" />
+                    <path class="g-line" d="M18 35V53L48 70L78 53V35M48 52V70" />
+                    <circle class="g-acc" cx="48" cy="35" r="5" />
+                  </>
+                )}
+                {glyphs[i] === 'agents' && (
+                  <>
+                    <path class="g-line" d="M28 30L48 41L28 52L8 41Z M8 41V51L28 62L48 51V41 M28 52V62" />
+                    <path class="g-line" d="M68 30L88 41L68 52L48 41Z M48 41V51L68 62L88 51V41 M68 52V62" />
+                    <path class="g-acc" d="M28 40.2H68V41.8H28Z" />
+                    <circle class="g-acc" cx="28" cy="41" r="4" />
+                    <circle class="g-acc" cx="68" cy="41" r="4" />
+                  </>
+                )}
+              </svg>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="map-title">
+    <div class="wrap mapgrid">
+      <div class="head">
+        <h2 id="map-title">{h.mapHeading}</h2>
+        <p class="lead">{h.mapLead}</p>
+        <FamilyTour
+          id="fm-tour"
+          label={h.map.tour.label}
+          captions={tourCaptions}
+          pause={h.map.tour.pause}
+          play={h.map.tour.play}
+          pauseShort={h.map.tour.pauseShort}
+          playShort={h.map.tour.playShort}
+        />
+      </div>
+      <FamilyMap
+        projects={projects}
+        relations={relations}
+        groupOrder={groupOrder}
+        heading={h.mapHeading}
+        copy={h.map}
+        locale={locale}
+        tour="fm-tour"
+        steps={tourSteps}
+      />
+    </div>
+  </section>
+
+  <div class="band tone">
+    <div class="wrap hgroups">
+      {
+        groups.map((g) => {
+          const s = rowSpans(g.items.length);
+          return (
+            <section aria-labelledby={`home-${g.id}`}>
+              <div class="ghead">
+                <h2 id={`home-${g.id}`}>{h.groups[g.id].title}</h2>
+                <p>{h.groups[g.id].lead}</p>
+              </div>
+              <ul class="pgrid">
+                {g.items.map((p, i) => (
+                  <li class={`s${s[i]}`}>
+                    <a class="pcard" href={`${projectsPath}#${p.id}`}>
+                      <ProductIcon id={p.id} />
+                      <h3>{p.name}</h3>
+                      <span class={jobClass(p.group)}>{jobs[p.textKey]}</span>
+                      <p>{items[p.textKey].role}</p>
+                      <span class="go">{h.groups.linkLabel}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+</Base>

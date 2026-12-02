@@ -1,0 +1,28 @@
+---
+// The guided tour's captions as an ordered list (home page, beside the
+// family map). Without script, or whenever the animated map does not run,
+// this plain list is the tour; the animated map turns each item into a
+// button (family-map/flow-scene.ts). Copy comes from the dictionary.
+import '@/styles/family-map.css';
+
+interface Props {
+  id: string;
+  /** Accessible name of the list (home.map.tour.label). */
+  label: string;
+  /** One caption per tour step, in order. */
+  captions: string[];
+  /** Accessible names of the pause/play control that the animated map adds. */
+  pause: string;
+  play: string;
+  /** Its visible labels; each is the start of the matching accessible name. */
+  pauseShort: string;
+  playShort: string;
+}
+
+const { id, label, captions, pause, play, pauseShort, playShort } = Astro.props;
+if (!pause.startsWith(pauseShort) || !play.startsWith(playShort)) throw new Error('FamilyTour: a visible label must begin its accessible name');
+---
+
+<ol class="ft" id={id} aria-label={label} data-pause={pause} data-play={play} data-pause-short={pauseShort} data-play-short={playShort}>
+  {captions.map((c) => <li><span class="ft-c">{c}</span></li>)}
+</ol>

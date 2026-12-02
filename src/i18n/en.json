@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "localeName": "English"
+  },
+  "site": {
+    "name": "Sylvode",
+    "countryNote": "(the country)",
+    "communityName": "the Sylvode open-source community",
+    "skipLink": "Skip to content",
+    "defaultDescription": "Sylvode develops and maintains open-source infrastructure a team runs itself: encrypted messaging, project management, AI agents, a private network, protection for hosts and web services, and app build distribution.",
+    "ogImageAlt": "Sylvode: infrastructure a team runs, reads and controls."
+  },
+  "entity": {
+    "values": {
+      "legalForm": "Limited Liability Company",
+      "country": "Georgia",
+      "city": "Tbilisi"
+    }
+  },
+  "nav": {
+    "projects": "Projects",
+    "about": "About",
+    "label": "Main navigation",
+    "home": "Sylvode, home"
+  },
+  "footer": {
+    "label": "Footer",
+    "statement": "The projects on this site are open source, developed and maintained by Sylvode.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Sylvode — infrastructure a team runs, reads and controls",
+    "description": "Open-source software developed and maintained by Sylvode for the systems a team depends on: conversation, planning and decisions, AI agents, networking, protection and app delivery. Each project runs on machines you control.",
+    "h1": "Infrastructure a team runs, reads and controls.",
+    "h1Mark": "controls",
+    "lead": "Sylvode develops and maintains open-source software for the systems a working team relies on: conversation, planning and decisions, AI agents, the network between machines, protection for hosts and web services, and delivery of app builds. Each project can be built from source and run on infrastructure you control. Where AI agents take part, they act under their own identity and within permissions a person grants.",
+    "actionProjects": "See the projects",
+    "actionAbout": "About Sylvode",
+    "whyHeading": "What we do and why",
+    "why": [
+      {
+        "title": "Run it yourself.",
+        "text": "Every project can be built from source and run on servers or devices you control."
+      },
+      {
+        "title": "Read how it works.",
+        "text": "The source code is public under open-source licenses, so behaviour can be checked instead of taken on trust."
+      },
+      {
+        "title": "Decide what leaves your machines.",
+        "text": "Where data is personal, the defaults keep it with you: Ramflux encrypts messages end to end and keeps the keys on the clients, and Fluxpeer routes only the traffic you choose."
+      },
+      {
+        "title": "Agents under the same rules.",
+        "text": "In Sylvode, Ramflux and OpenPRX, an AI agent acts under its own identity and within permissions that a person grants."
+      }
+    ],
+    "mapHeading": "How the projects fit together",
+    "mapLead": "Two groups. The first three products work together; the rest each run on their own.",
+    "map": {
+      "groupWork": "Work: people and agents",
+      "groupInfra": "Network, protection and delivery",
+      "job": {
+        "ramflux": "Talk",
+        "sylvode": "Plan and decide",
+        "openprx": "Run agents",
+        "fluxpeer": "Connect",
+        "prxWaf": "Protect web services",
+        "prxSd": "Protect hosts",
+        "fenfa": "Ship builds"
+      },
+      "edge": {
+        "sylvodeOpenprx": "Sylvode delivers tasks and events to OpenPRX.",
+        "openprxRamflux": "OpenPRX agents take part in Ramflux conversations."
+      },
+      "edgeLabel": {
+        "sylvodeOpenprx": "delivers tasks and events",
+        "openprxRamflux": "agents take part in conversations"
+      },
+      "textAlternative": "Work: people and agents — Ramflux (talk), Sylvode (plan and decide), OpenPRX (run agents). Sylvode delivers tasks and events to OpenPRX; OpenPRX agents take part in Ramflux conversations. Network, protection and delivery — Fluxpeer (connect), PRX-WAF (protect web services), PRX-SD (protect hosts), Fenfa (ship builds); each runs on its own.",
+      "tour": {
+        "label": "The family, step by step",
+        "ramflux": "People and AI participants talk in Ramflux.",
+        "sylvode": "Work, decisions and records are kept in Sylvode.",
+        "infra": "Fluxpeer, PRX\u2011WAF, PRX\u2011SD and Fenfa have no dependency on the other projects.",
+        "pause": "Pause the tour",
+        "play": "Play the tour",
+        "pauseShort": "Pause",
+        "playShort": "Play"
+      }
+    },
+    "groups": {
+      "work": {
+        "title": "Work: people and agents",
+        "lead": "People talk in Ramflux, work and decisions are kept in Sylvode, and OpenPRX runs the AI agents that take part in both."
+      },
+      "infra": {
+        "title": "Network, protection and delivery",
+        "lead": "The ground the work runs on: a private network between your machines, protection for hosts and web services, and distribution of your own app builds."
+      },
+      "linkLabel": "Details"
+    }
+  },
+  "projects": {
+    "title": "Projects — Sylvode",
+    "description": "Sylvode develops and maintains seven open-source products in two groups: work with people and agents; network, protection and delivery. Each one can be self-hosted; its license and repository are listed.",
+    "h1": "Projects",
+    "lead": "Seven products, developed and maintained by Sylvode. Each one runs on machines you control and is open source under the license stated in its repository.",
+    "maturity": "All projects are before version 1.0. Interfaces can change between releases; each repository is the authoritative source for what a release contains.",
+    "groups": {
+      "work": {
+        "title": "Work: people and agents",
+        "lead": "Talk in Ramflux. Work in Sylvode. Agents in OpenPRX."
+      },
+      "infra": {
+        "title": "Network, protection and delivery",
+        "lead": "Four independent infrastructure products: connect, protect web services, protect hosts, ship builds."
+      }
+    },
+    "licenseLabel": "License",
+    "license": {
+      "colon": ": ",
+      "sep": "; ",
+      "scope": {
+        "core": "Core",
+        "officialClients": "official clients",
+        "coreComponents": "Engine, CLI, SDK, servers",
+        "guiClients": "GUI clients"
+      },
+      "exception": {
+        "ramfluxAppStore": " with the Ramflux App Store Exception"
+      }
+    },
+    "repoLink": "Repository",
+    "siteLink": "Website",
+    "docsLink": "Documentation",
+    "forkOf": "Independent fork of",
+    "tags": {
+      "formerly-openpr": "formerly OpenPR"
+    },
+    "items": {
+      "ramflux": {
+        "role": "Encrypted conversation for people, devices and AI participants.",
+        "text": "A self-hostable, end-to-end encrypted messaging core for private nodes, federation and local-first clients. Servers route and store opaque records; clients hold identity and encryption keys. Clients for iOS, Android, desktop and the terminal live in their own repositories."
+      },
+      "sylvode": {
+        "role": "Work, decisions and records, with AI agents as named members.",
+        "text": "A project management platform with built-in governance (proposals, voting, decision records), a business-form engine, collaborative pages and sandboxed WASM plugins. Agents work through an MCP server, a CLI and the REST API, each call made under a named bot; signed webhooks and a runner hand tasks to agents."
+      },
+      "openprx": {
+        "role": "AI agents that run on your machine.",
+        "text": "A self-hosted AI assistant framework in Rust. It works with many model providers, including local runtimes, is reachable through messaging channels such as Signal, Telegram, Slack and Ramflux, and calls tools including MCP servers."
+      },
+      "fluxpeer": {
+        "role": "A private network between your own machines.",
+        "text": "Self-hostable mesh networking for devices, servers and private services: direct peer-to-peer where possible, relay where not, WireGuard-compatible. Split-tunnel by default: you choose what is routed. Control and relay servers are part of the repository."
+      },
+      "prxWaf": {
+        "role": "A filter in front of your web applications.",
+        "text": "A web application firewall proxy built on Pingora, with multi-phase attack detection, a Rhai scripting engine, OWASP CRS and ModSecurity rule support, CrowdSec integration, WASM plugins and an admin UI in one binary. Release images are signed."
+      },
+      "prxSd": {
+        "role": "Malware detection and response on your hosts.",
+        "text": "An antivirus engine for Linux, macOS and Windows that combines hash signatures, YARA rules, heuristics and optional machine learning, with real-time monitoring, quarantine, a CLI and a desktop GUI. Signature updates can come from your own mirror. Some features are Linux-only."
+      },
+      "fenfa": {
+        "role": "App builds delivered to testers' devices.",
+        "text": "Fenfa is a self-hosted distribution platform for iOS, Android, macOS, Windows and Linux builds: upload a build, get an install page with a QR code, register iOS devices for ad-hoc distribution. A single binary with its data in one SQLite file."
+      }
+    }
+  },
+  "about": {
+    "title": "About — Sylvode",
+    "description": "Sylvode is a company registered in Tbilisi, Georgia. It develops and maintains open-source infrastructure that a team runs itself.",
+    "h1": "About Sylvode",
+    "p1": "Sylvode is a company registered in Tbilisi, Georgia. It develops and maintains the open-source projects on this site: Ramflux, Sylvode, OpenPRX, Fluxpeer, PRX-WAF, PRX-SD and Fenfa.",
+    "p2": "sylvode.org is the community home for these projects. It sells nothing: every project can be downloaded, built and run under its own open-source license.",
+    "whyHeading": "Why these projects",
+    "whyText1": "The projects cover the systems a working team relies on: conversation, planning and decisions, AI agents, the network between machines, protection for hosts and web services, and delivery of app builds. They share a position: a team should be able to run the software it depends on, read how it works, and decide what leaves its machines.",
+    "whyText2": "That position shows in the defaults. Every project runs on infrastructure you control. The code is public, so behaviour can be checked. Ramflux encrypts end to end and keeps keys on the clients; Fluxpeer routes only the traffic you choose. Where AI agents take part, in Sylvode, Ramflux and OpenPRX, an agent has its own identity and acts within permissions a person grants.",
+    "runHeading": "How the projects are run",
+    "runText": "Development happens in public repositories on GitHub. Bug reports, feature requests and contributions go through each project's issue tracker and pull requests. Security issues are reported privately, as described in each repository's security policy. All projects are before version 1.0, and interfaces can change between releases. Every project except Fenfa has its core written in Rust; Fenfa is written in Go, and the Ramflux mobile clients use Swift and Kotlin.",
+    "sourceHeading": "Source code",
+    "sourceText": "The repositories are in three GitHub organisations:",
+    "sourceOrgs": {
+      "openprx": "openprx — Sylvode, OpenPRX, PRX\u2011WAF, PRX\u2011SD, Fenfa",
+      "ramfluxhq": "ramfluxhq — Ramflux and its clients",
+      "fluxpeer": "fluxpeer — Fluxpeer"
+    },
+    "licensesHeading": "Licenses and trademarks",
+    "licensesText": "The source code of each project is licensed as stated in its repository. A project's license covers its code; it does not grant rights to project names or logos. Questions about the use of names or logos can be sent to the email address in the company information.",
+    "companyHeading": "Company information",
+    "labels": {
+      "legalName": "Legal name",
+      "legalForm": "Legal form",
+      "country": "Country of registration",
+      "city": "City",
+      "address": "Registered address",
+      "id": "Identification number",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "security": "Security email"
+    },
+    "registerNote": "Company details are as recorded in the public register of Georgia.",
+    "securityHeading": "Security",
+    "securityBefore": "To report a vulnerability, write privately to",
+    "securityAfter": ". Please do not use a public issue. Each project's repository also has a security policy (SECURITY.md)."
+  },
+  "privacy": {
+    "title": "Privacy policy — Sylvode",
+    "description": "What the website sylvode.org collects: nothing beyond the technical request handling done by its host.",
+    "h1": "Privacy policy",
+    "updated": "Last updated:",
+    "intro": "This policy covers the website sylvode.org. It does not cover the software projects listed here; each project documents its own data handling, and software you self-host sends nothing to Sylvode LLC unless you configure it to.",
+    "responsibleHeading": "Who is responsible",
+    "responsibleText": "Sylvode LLC, Tbilisi, Georgia (the country).",
+    "collectHeading": "What we collect",
+    "collectText": "This website has no accounts, forms, comments, analytics, advertising or tracking scripts, and the site itself sets no cookies and stores nothing in your browser.",
+    "hostingHeading": "Hosting",
+    "hostingText": "The site is served by Cloudflare. To deliver pages and protect the service, Cloudflare processes technical request data such as IP addresses, browser information and request times. Sylvode LLC does not use this data to identify visitors or build profiles. Cloudflare may process request data as described in Cloudflare's privacy policy.",
+    "hostingLink": "Cloudflare's privacy policy",
+    "externalHeading": "External links",
+    "externalText": "Links to GitHub and project websites lead to services with their own privacy policies.",
+    "emailHeading": "Email",
+    "emailText": "If you write to us, we use your message and address only to reply and keep them only as long as needed for that. Email sent to our contact addresses is handled by the organisation's email provider.",
+    "rightsHeading": "Your rights and contact",
+    "rightsText": "You can ask what personal data we hold about you and ask for it to be corrected or deleted.",
+    "rightsViaEmail": "Write to",
+    "rightsEnd": ".",
+    "rightsViaPage": "See the About page.",
+    "changesHeading": "Changes",
+    "changesText": "We will update this page when our practices change and update the date above."
+  },
+  "terms": {
+    "title": "Terms of use — Sylvode",
+    "description": "Terms for using the website sylvode.org, operated by Sylvode.",
+    "h1": "Terms of use",
+    "updated": "Last updated:",
+    "intro": "These terms apply to the website sylvode.org, operated by Sylvode LLC, Tbilisi, Georgia (the country).",
+    "licensesHeading": "Software licenses",
+    "licensesText": "The software projects listed on this site are licensed under their own open-source licenses, stated in each repository. Those licenses, not these terms, govern your use of the software.",
+    "contentHeading": "Website content",
+    "contentText": "Unless stated otherwise, text on this website is licensed under CC BY 4.0.",
+    "contentLink": "CC BY 4.0",
+    "namesHeading": "Names and logos",
+    "namesText": "Project names and logos identify their projects. The open-source licenses do not grant rights to use them in a way that suggests endorsement.",
+    "warrantyHeading": "No warranty",
+    "warrantyText": "The website and its content are provided \"as is\", without warranty of any kind. Information may be incomplete or out of date; the repositories are the authoritative source.",
+    "liabilityHeading": "Liability",
+    "liabilityText": "To the extent permitted by law, Sylvode LLC is not liable for damages arising from the use of this website.",
+    "lawHeading": "Governing law",
+    "lawDefault": "These terms are governed by the laws of Georgia (the country).",
+    "contactHeading": "Contact",
+    "contactText": "See the About page."
+  },
+  "notFound": {
+    "title": "Page not found — Sylvode",
+    "h1": "Page not found",
+    "text": "This page does not exist or has moved. The projects and the company are one link away.",
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About"
+  }
+}

@@ -1,0 +1,13 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "sylvode-org-site"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "sylvode.org", custom_domain = true },
+  { pattern = "www.sylvode.org", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

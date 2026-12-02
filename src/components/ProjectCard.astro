@@ -1,0 +1,68 @@
+---
+import type { Project } from '@/config/projects';
+import { getDictionary, type Locale } from '@/i18n';
+import ProductIcon from './ProductIcon.astro';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+const { project: p, locale } = Astro.props;
+const t = getDictionary(locale);
+const item = (t.projects.items as Record<string, { role: string; text: string }>)[p.textKey];
+const job = (t.home.map.job as Record<string, string>)[p.textKey];
+// The license as SPDX expressions (never translated), each with the part of
+// the project it covers in the page's language. Hyphenated identifiers
+// (BSD-3-Clause, AGPL-3.0-or-later) never break at a hyphen.
+const L = t.projects.license;
+const scopes = L.scope as Record<string, string>;
+const exceptions = L.exception as Record<string, string>;
+const licenseParts = p.license.map((part) => {
+  const scope = part.scope ? scopes[part.scope] : '';
+  const exception = part.exception ? exceptions[part.exception] : '';
+  if ((part.scope && !scope) || (part.exception && !exception)) throw new Error(`missing license text for ${p.id}`);
+  return { scope, spdx: part.spdx.split(/([A-Za-z0-9.]+(?:-[A-Za-z0-9.]+)+)/), exception };
+});
+const repoPath = p.repo.replace(/^https?:\/\//, '');
+---
+
+<article class="prod" id={p.id}>
+  <div class="prod-id">
+    <ProductIcon id={p.id} />
+    <p class="repo">{repoPath}</p>
+    <div class="namel">
+      <h3>{p.name}</h3>
+      {p.tag && <span class="tag">{t.projects.tags[p.tag]}</span>}
+      {job && <span class={p.group === 'infra' ? 'job infra' : 'job'}>{job}</span>}
+    </div>
+    <p class="role">{item.role}</p>
+    {
+      p.upstream && (
+        <p class="fork">
+          {t.projects.forkOf} <a class="textlink" href={p.upstream.url} rel="noopener">{p.upstream.name}</a>
+        </p>
+      )
+    }
+  </div>
+  <div class="prod-body">
+    <p class="text">{item.text}</p>
+    <dl class="meta">
+      <dt>{t.projects.licenseLabel}</dt>
+      <dd>
+        {licenseParts.map((l, j) => (
+          <>
+            {j > 0 && L.sep}
+            {l.scope && `${l.scope}${L.colon}`}
+            <span translate="no">{l.spdx.map((x, i) => (i % 2 === 1 ? <span class="nb">{x}</span> : x))}</span>
+            {l.exception}
+          </>
+        ))}
+      </dd>
+    </dl>
+    <div class="links">
+      <a href={p.repo} rel="noopener" aria-label={`${t.projects.repoLink}: ${p.name}`}>{t.projects.repoLink}</a>
+      {p.site && <a href={p.site} rel="noopener" aria-label={`${t.projects.siteLink}: ${p.name}`}>{t.projects.siteLink}</a>}
+      {p.docs && <a href={p.docs} rel="noopener" aria-label={`${t.projects.docsLink}: ${p.name}`}>{t.projects.docsLink}</a>}
+    </div>
+  </div>
+</article>

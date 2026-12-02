@@ -1,0 +1,64 @@
+---
+import Base from '@/layouts/Base.astro';
+import { entity, filled, SITE_POLICY_DATE } from '@/config/entity';
+import { getDictionary, localeFromParam, localePath, localeStaticPaths } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+const locale = localeFromParam(Astro.params.lang);
+const t = getDictionary(locale);
+const p = t.privacy;
+const [hostBefore, hostAfter] = p.hostingText.split(p.hostingLink);
+---
+
+<Base locale={locale} title={p.title} description={p.description} path="/privacy/">
+  <div class="page">
+    <article class="legal c8">
+      <h1>{p.h1}</h1>
+      <p class="updated">{p.updated} {SITE_POLICY_DATE}</p>
+      <p>{p.intro}</p>
+      <h2>{p.responsibleHeading}</h2>
+      <p>{p.responsibleText}</p>
+      {filled(entity.legalAddress) && <p>{entity.legalAddress}</p>}
+      {
+        filled(entity.email) && (
+          <p>
+            <a href={`mailto:${entity.email}`}>{entity.email}</a>
+          </p>
+        )
+      }
+      <h2>{p.collectHeading}</h2>
+      <p>{p.collectText}</p>
+      <h2>{p.hostingHeading}</h2>
+      <p>
+        {hostBefore}<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">{p.hostingLink}</a>{hostAfter}
+      </p>
+      <h2>{p.externalHeading}</h2>
+      <p>{p.externalText}</p>
+      {
+        filled(entity.email) && (
+          <>
+            <h2>{p.emailHeading}</h2>
+            <p>{p.emailText}</p>
+          </>
+        )
+      }
+      <h2>{p.rightsHeading}</h2>
+      <p>{p.rightsText}</p>
+      {
+        filled(entity.email) ? (
+          <p>
+            {p.rightsViaEmail} <a href={`mailto:${entity.email}`}>{entity.email}</a>{p.rightsEnd}
+          </p>
+        ) : (
+          <p>
+            <a href={localePath(locale, '/about/')}>{p.rightsViaPage}</a>
+          </p>
+        )
+      }
+      <h2>{p.changesHeading}</h2>
+      <p>{p.changesText}</p>
+    </article>
+  </div>
+</Base>

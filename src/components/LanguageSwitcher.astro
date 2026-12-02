@@ -1,0 +1,24 @@
+---
+import { locales, localePath, localeName, localeTags, getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  path: string; // page path without locale prefix, e.g. '/about/'
+}
+const { locale, path } = Astro.props;
+const t = getDictionary(locale);
+// Other configured locales, each by its own name. With one locale nothing is rendered.
+const others = locales.filter((l) => l !== locale);
+---
+
+{
+  others.length > 0 && (
+    <nav class="lang-switch" aria-label={t.footer.language}>
+      {others.map((l) => (
+        <a href={localePath(l, path)} hreflang={localeTags[l].lang} lang={localeTags[l].lang}>
+          {localeName(l)}
+        </a>
+      ))}
+    </nav>
+  )
+}

@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "localeName": "中文"
+  },
+  "site": {
+    "name": "Sylvode",
+    "countryNote": "",
+    "communityName": "Sylvode 开源社区",
+    "skipLink": "跳到正文",
+    "defaultDescription": "Sylvode 开发和维护团队可自行运行的开源基础设施：加密通信、项目管理、AI 代理、私有网络、主机与 Web 服务的防护，以及应用构建的分发。",
+    "ogImageAlt": "Sylvode：基础设施，由团队自己运行、读懂、掌控。"
+  },
+  "entity": {
+    "values": {
+      "legalForm": "有限责任公司",
+      "country": "格鲁吉亚",
+      "city": "第比利斯"
+    }
+  },
+  "nav": {
+    "projects": "项目",
+    "about": "关于",
+    "label": "主导航",
+    "home": "Sylvode 首页"
+  },
+  "footer": {
+    "label": "页脚",
+    "statement": "本站的项目均为开源项目，由 Sylvode 开发和维护。",
+    "privacy": "隐私",
+    "terms": "条款",
+    "language": "语言"
+  },
+  "home": {
+    "title": "Sylvode — 基础设施，由团队自己运行、读懂、掌控",
+    "description": "Sylvode 开发和维护的开源软件，服务于团队所依赖的系统：沟通、规划与决策、AI 代理、网络、防护和应用分发。每个项目都运行在你控制的机器上。",
+    "h1": "基础设施，由团\u2060队自己运行、读懂、掌控。",
+    "h1Mark": "掌控",
+    "lead": "Sylvode 开发和维护开源软件，服务于工作团队所依赖的系统：沟通、规划与决策、AI\u00a0代\u2060理、机器之间的网络、主机与 Web 服务的防护，以及应用构建的分发。每个项目都可以从源码构建，并运行在你控制的基础设施上。AI\u00a0代\u2060理参与时，以自己的身份，在人授予的权限内行动。",
+    "actionProjects": "查看项目",
+    "actionAbout": "关于 Sylvode",
+    "whyHeading": "我们做什么，为什么做",
+    "why": [
+      {
+        "title": "自己运行。",
+        "text": "每个项目都可以从源码构建，并运行在你控制的服务器或设备上。"
+      },
+      {
+        "title": "读懂它的工作方式。",
+        "text": "源代码以开源许可证公开，行为可以核查，不必只凭信任。"
+      },
+      {
+        "title": "决定哪些数据\u200b离\u2060开你的机器。",
+        "text": "涉及个人数据时，默认配置让数据留在你自己手里：Ramflux 对消息做端到端加密，密钥只保存在客户端；Fluxpeer 只路由你选择的流量。"
+      },
+      {
+        "title": "AI\u00a0代\u2060理遵守同样的规则。",
+        "text": "在 Sylvode、Ramflux 和 OpenPRX 中，AI\u00a0代\u2060理使用自己的身份，在人授予的权限范围内行动。"
+      }
+    ],
+    "mapHeading": "项目之间的关系",
+    "mapLead": "分为两组：前三个产品协同工作，其余四个各自独立运行。",
+    "map": {
+      "groupWork": "工作：人与 AI 代理",
+      "groupInfra": "网络、防护与交付",
+      "job": {
+        "ramflux": "沟通",
+        "sylvode": "规划决策",
+        "openprx": "运行代理",
+        "fluxpeer": "连接",
+        "prxWaf": "Web 防护",
+        "prxSd": "主机防护",
+        "fenfa": "分发构建"
+      },
+      "edge": {
+        "sylvodeOpenprx": "Sylvode 向 OpenPRX 下发任务和事件。",
+        "openprxRamflux": "OpenPRX 代理参与 Ramflux 中的对话。"
+      },
+      "edgeLabel": {
+        "sylvodeOpenprx": "下发任务和事件",
+        "openprxRamflux": "代理参与对话"
+      },
+      "textAlternative": "工作：人与 AI 代理 — Ramflux（沟通）、Sylvode（规划决策）、OpenPRX（运行代理）。Sylvode 向 OpenPRX 下发任务和事件；OpenPRX 代理参与 Ramflux 中的对话。网络、防护与交付 — Fluxpeer（连接）、PRX-WAF（Web 防护）、PRX-SD（主机防护）、Fenfa（分发构建）；各自独立运行。",
+      "tour": {
+        "label": "逐步了解各项目",
+        "ramflux": "人与 AI 在 Ramflux 中交流。",
+        "sylvode": "工作、决策和记录保存在 Sylvode 中。",
+        "infra": "Fluxpeer、PRX\u2011WAF、PRX\u2011SD 和 Fenfa 不依赖其他项目。",
+        "pause": "暂停导览",
+        "play": "播放导览",
+        "pauseShort": "暂停",
+        "playShort": "播放"
+      }
+    },
+    "groups": {
+      "work": {
+        "title": "工作：人与 AI\u00a0代\u2060理",
+        "lead": "人在 Ramflux 中交流，工作与决策保存在 Sylvode 中，OpenPRX 运行的 AI\u00a0代\u2060理参与这两处的协作。"
+      },
+      "infra": {
+        "title": "网络、防护与交付",
+        "lead": "工作所依托的底层：机器之间的私有网络、主机与 Web 服务的防护，以及你自\u2060己的应用构建的分发。"
+      },
+      "linkLabel": "详情"
+    }
+  },
+  "projects": {
+    "title": "项目 — Sylvode",
+    "description": "Sylvode 开发和维护七个开源产品，分为两组：人与 AI 代理的协作；网络、防护与交付。每个产品都可以自行托管，并列出其许可证和仓库。",
+    "h1": "项目",
+    "lead": "七个产品，由 Sylvode 开发和维护。每个产品都运行在你控制的机器上，并按其仓库中注明的许可证开源。",
+    "maturity": "所有项目均未发布 1.0 版。接口可能在版本之间变化；各版本的具体内容以对应仓库为准。",
+    "groups": {
+      "work": {
+        "title": "工作：人与 AI\u00a0代\u2060理",
+        "lead": "对话在 Ramflux，工作在 Sylvode，代理在 OpenPRX。"
+      },
+      "infra": {
+        "title": "网络、防护与交付",
+        "lead": "四个独立的基础设施产品：连\u2060接、Web\u00a0防\u2060护、主\u2060机\u2060防\u2060护、分\u2060发\u2060构\u2060建。"
+      }
+    },
+    "licenseLabel": "许可证",
+    "license": {
+      "colon": "：",
+      "sep": "；",
+      "scope": {
+        "core": "核\u2060心",
+        "officialClients": "官\u2060方客\u2060户\u2060端",
+        "coreComponents": "引\u2060擎、CLI、SDK 和服\u2060务\u2060器",
+        "guiClients": "图\u2060形客\u2060户\u2060端"
+      },
+      "exception": {
+        "ramfluxAppStore": "，附 Ramflux App Store 例外条款"
+      }
+    },
+    "repoLink": "仓库",
+    "siteLink": "网站",
+    "docsLink": "文档",
+    "forkOf": "独立复刻自",
+    "tags": {
+      "formerly-openpr": "原名 OpenPR"
+    },
+    "items": {
+      "ramflux": {
+        "role": "面向人、设备和 AI\u00a0参与者的加密对话。",
+        "text": "可自托管的端到端加密通信核心，支持私有节点、联邦和本地优先的客户端。服务器只路由和存储不透明的记录；身份与加密密钥由客户端持有。iOS、Android、桌面和终端客户端位于各自的仓库中。"
+      },
+      "sylvode": {
+        "role": "工作、决策与记录，AI\u00a0代\u2060理作为具名成员参与。",
+        "text": "内置治理功能（提案、投票、决策记录）的项目管理平台，包含业务表单引擎、协作页面和在沙箱中运行的 WASM 插件。代理通过 MCP 服务器、CLI 和 REST API 工作，每次调用都以具名机器人的身份发出；签名的 webhook 和 runner 把任务交给代理。"
+      },
+      "openprx": {
+        "role": "运行在你自己机器上的 AI\u00a0代\u2060理。",
+        "text": "用 Rust 编写的自托管 AI 助手框架。对接多家模型提供商，包括本地运行时；可通过 Signal、Telegram、Slack 和 Ramflux 等消息渠道访问，并可调用包括 MCP 服务器在内的工具。"
+      },
+      "fluxpeer": {
+        "role": "你自己机器之间的私有网络。",
+        "text": "可自托管的网状组网，连接设备、服务器和私有服务：尽量点对点直连，不能直连时走中继，兼容 WireGuard。默认分流隧道：哪些流量走隧道，由你选择。控制服务器和中继服务器包含在仓库中。"
+      },
+      "prxWaf": {
+        "role": "部署在 Web 应用前面的过滤层。",
+        "text": "基于 Pingora 的 Web 应用防火墙代理，具备多阶段攻击检测、Rhai 脚本引擎，支持 OWASP CRS 和 ModSecurity 规则，集成 CrowdSec，支持 WASM 插件，并在单个二进制文件中提供管理界面。发布镜像经过签名。"
+      },
+      "prxSd": {
+        "role": "主机上的恶意软件检测与响应。",
+        "text": "适用于 Linux、macOS 和 Windows 的反病毒引擎，结合哈希特征、YARA 规则、启发式检测和可选的机器学习，提供实时监控、隔离、CLI 和桌面图形界面。特征库更新可以来自你自己的镜像。部分功能仅限 Linux。"
+      },
+      "fenfa": {
+        "role": "把应用构建分发到测试人员的设备。",
+        "text": "Fenfa（分发）是自托管的分发平台，支持 iOS、Android、macOS、Windows 和 Linux 构建：上传构建，得到带二维码的安装页面，并可为 ad-hoc 分发登记 iOS 设备。单个二进制文件，数据保存在一个 SQLite 文件中。"
+      }
+    }
+  },
+  "about": {
+    "title": "关于 — Sylvode",
+    "description": "Sylvode 是一家在格鲁吉亚第比利斯注册的公司，开发和维护团队可自行运行的开源基础设施。",
+    "h1": "关于 Sylvode",
+    "p1": "Sylvode 是一家在格鲁吉亚第比利斯注册的公司。它开发和维护本站的开源项目：Ramflux、Sylvode、OpenPRX、Fluxpeer、PRX-WAF、PRX-SD 和 Fenfa。",
+    "p2": "sylvode.org 是这些项目的社区主页。本站不销售任何产品：每个项目都可以下载、构建，并按各自的开源许可证运行。",
+    "whyHeading": "为什么是这些项目",
+    "whyText1": "这些项目覆盖工作团队所依赖的系统：沟通、规划与决策、AI\u00a0代\u2060理、机器之间的网络、主机与 Web 服务的防护，以及应用构建的分发。它们有共同的立场：团队应当能够运行自己依赖的软件，读懂它如何工作，并决定什么离开自己的机器。",
+    "whyText2": "这一立场体现在默认设置中。每个项目都运行在你控制的基础设施上。代码是公开的，行为可以核查。Ramflux 采用端到端加密，密钥保存在客户端；Fluxpeer 只路由你选择的流量。在 Sylvode、Ramflux 和 OpenPRX 中，AI\u00a0代\u2060理有自己的身份，在人授予的权限范围内行动。",
+    "runHeading": "项目如何运作",
+    "runText": "开发在 GitHub 上的公开仓库中进行。缺陷报告、功能请求和贡献通过各项目的问题跟踪和 pull request 提交。安全问题按各仓库的安全策略私下报告。所有项目均处于 1.0 版本之前，接口可能在版本之间变化。除 Fenfa 外，每个项目的核心都用 Rust 编写；Fenfa 用 Go 编写，Ramflux 的移动客户端使用 Swift 和 Kotlin。",
+    "sourceHeading": "源代码",
+    "sourceText": "仓库位于三个 GitHub 组织中：",
+    "sourceOrgs": {
+      "openprx": "openprx — Sylvode、OpenPRX、PRX\u2011WAF、PRX\u2011SD、Fenfa",
+      "ramfluxhq": "ramfluxhq — Ramflux 及其客户端",
+      "fluxpeer": "fluxpeer — Fluxpeer"
+    },
+    "licensesHeading": "许可证与商标",
+    "licensesText": "各项目的源代码按其仓库中注明的许可证授权。项目的许可证只覆盖其代码，不授予项目名称或标识的使用权。如需使用名称或标识，请发送邮件至公司信息中的邮箱地址咨询。",
+    "companyHeading": "公司信息",
+    "labels": {
+      "legalName": "法定名称",
+      "legalForm": "组织形式",
+      "country": "注册国家",
+      "city": "城市",
+      "address": "注册地址",
+      "id": "识别号",
+      "email": "电子邮件",
+      "phone": "电话",
+      "website": "网站",
+      "security": "安全邮箱"
+    },
+    "registerNote": "公司信息以格鲁吉亚公共登记簿的记录为准。",
+    "securityHeading": "安全",
+    "securityBefore": "安全问题请发送邮件至",
+    "securityAfter": "，请勿在公开的问题跟踪中提交。每个项目的仓库中也有安全策略（SECURITY.md）。"
+  },
+  "privacy": {
+    "title": "隐私政策 — Sylvode",
+    "description": "网站 sylvode.org 收集的内容：除托管方处理技术性请求之外，不收集任何信息。",
+    "h1": "隐私政策",
+    "updated": "最后更新于",
+    "intro": "本页为中文译本，如与英文版本不一致，以英文版本为准。本政策适用于网站 sylvode.org，不适用于这里列出的软件项目；各项目自行说明其数据处理方式，你自托管的软件不会向 Sylvode LLC 发送任何数据，除非你主动配置。",
+    "responsibleHeading": "责任方",
+    "responsibleText": "Sylvode LLC，格鲁吉亚第比利斯。",
+    "collectHeading": "我们收集什么",
+    "collectText": "本网站没有账户、表单、评论、分析、广告或跟踪脚本，网站本身不设置 Cookie，也不在你的浏览器中存储任何内容。",
+    "hostingHeading": "托管",
+    "hostingText": "本站托管在 Cloudflare 上。为了提供页面并保障服务安全，Cloudflare 会处理技术性的请求数据，例如 IP 地址、浏览器信息和请求时间。Sylvode LLC 不会用这些数据识别访问者或建立用户画像。Cloudflare 对请求数据的处理方式，见 Cloudflare 的隐私政策。",
+    "hostingLink": "Cloudflare 的隐私政策",
+    "externalHeading": "外部链接",
+    "externalText": "指向 GitHub 和各项目网站的链接会跳转到这些服务，它们有各自的隐私政策。",
+    "emailHeading": "电子邮件",
+    "emailText": "如果你给我们写信，我们只会用你的邮件内容和地址回复你，并且仅在必要期间保留。发送到我们联系邮箱的邮件，由本组织的电子邮件服务商处理。",
+    "rightsHeading": "你的权利与联系方式",
+    "rightsText": "你可以查询我们持有的关于你的个人数据，并要求更正或删除。",
+    "rightsViaEmail": "请发送邮件至",
+    "rightsEnd": "。",
+    "rightsViaPage": "请参阅关于页面。",
+    "changesHeading": "变更",
+    "changesText": "我们的做法如有变化，会更新本页及上方的日期。"
+  },
+  "terms": {
+    "title": "使用条款 — Sylvode",
+    "description": "使用网站 sylvode.org 的条款，该网站由 Sylvode 运营。",
+    "h1": "使用条款",
+    "updated": "最后更新于",
+    "intro": "本页为中文译本，如与英文版本不一致，以英文版本为准。本条款适用于网站 sylvode.org，该网站由格鲁吉亚第比利斯的 Sylvode LLC 运营。",
+    "licensesHeading": "软件许可证",
+    "licensesText": "本站列出的软件项目按各自的开源许可证授权，许可证在各仓库中注明。你对软件的使用由这些许可证管辖，而不是本条款。",
+    "contentHeading": "网站内容",
+    "contentText": "除另有说明外，本网站上的文字按 CC BY 4.0 许可。",
+    "contentLink": "CC BY 4.0",
+    "namesHeading": "名称与标识",
+    "namesText": "项目名称和标识用于指代各自的项目。开源许可证并不授予以暗示获得认可的方式使用这些名称和标识的权利。",
+    "warrantyHeading": "不提供担保",
+    "warrantyText": "本网站及其内容按“原样”提供，不附带任何形式的担保。信息可能不完整或已过时；以各仓库为准。",
+    "liabilityHeading": "责任",
+    "liabilityText": "在法律允许的范围内，Sylvode LLC 不对因使用本网站而产生的损害承担责任。",
+    "lawHeading": "适用法律",
+    "lawDefault": "本条款受格鲁吉亚法律管辖。",
+    "contactHeading": "联系",
+    "contactText": "请参阅关于页面。"
+  },
+  "notFound": {
+    "title": "找不到页面 — Sylvode",
+    "h1": "找不到页面",
+    "text": "该页面不存在，或已被移走。项目和公司信息都只需点一下。",
+    "home": "首页",
+    "projects": "项目",
+    "about": "关于"
+  }
+}

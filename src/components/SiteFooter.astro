@@ -1,0 +1,36 @@
+---
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import Mark from './Mark.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const t = getDictionary(locale);
+const links = [
+  { path: '/privacy/', label: t.footer.privacy },
+  { path: '/terms/', label: t.footer.terms }
+];
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href={localePath(locale, '/')} aria-label={t.nav.home}>
+        <Mark reuse />
+        <span class="word">{t.site.name}</span>
+      </a>
+      <p>{t.footer.statement}</p>
+    </div>
+    <nav class="foot-links" aria-label={t.footer.label}>
+      {
+        links.map((l) => (
+          <a href={localePath(locale, l.path)} aria-current={path === l.path ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

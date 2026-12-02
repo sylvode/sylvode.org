@@ -1,0 +1,29 @@
+{
+  "name": "sylvode-org-site",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "check:entity": "node scripts/check-entity.mjs",
+    "deploy:dry": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/family-map/family-map.test.ts tests/brand/mark.test.ts tests/i18n/parity.test.ts tests/i18n/line-breaks.test.ts tests/catalogue/license.test.ts tests/gate/html-tokens.test.ts tests/gate/gate-cases.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.7",
+    "@types/node": "26.6.11",
+    "astro": "7.4.14",
+    "three": "0.187.0",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "wrangler": "4.170.0"
+  }
+}

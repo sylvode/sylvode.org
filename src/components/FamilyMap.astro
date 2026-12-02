@@ -1,0 +1,139 @@
+---
+// The family map: two inline isometric drawings
+// (wide and narrow) and a text form, all inside one figure. Which one shows
+// depends only on the figure's width (container queries in family-map.css).
+// Every visible string comes from the catalogue and the `home.map`
+// dictionary slice passed in; this file contains no copy.
+//
+// With `tour` set (the id of a FamilyTour list), one module script may
+// animate the drawing as a guided tour (family-map/flow-boot.ts). It is an
+// enhancement only: without it the figure is exactly the static drawing. The
+// script imports no catalogue: it reads only the data it draws (products'
+// ids and groups, the public relations, the tour steps; map-data.ts) from
+// the figure's `data-map` attribute, serialised here at build time.
+import '@/styles/family-map.css';
+import { buildScene, publicRelations, type El, type MapProject, type MapRelation } from './family-map/geometry.ts';
+import { edgeLabelLines, edgeSentence, groupTitle, jobOf, textResolver, type FamilyMapCopy } from './family-map/copy.ts';
+import { mapData, type MapStep } from './family-map/map-data.ts';
+
+interface Props {
+  /** The catalogue (src/config/projects.ts `projects`), in render order. */
+  projects: MapProject[];
+  /** The catalogue relations; only `public: true` ones are drawn. */
+  relations: MapRelation[];
+  /** The catalogue `groupOrder`. */
+  groupOrder: readonly string[];
+  /** `home.mapHeading`: the drawings' accessible name. */
+  heading: string;
+  /** The `home.map` dictionary slice. */
+  copy: FamilyMapCopy;
+  /** Page locale, for setting the group captions in capitals. */
+  locale: string;
+  /** Prefix for the ids inside the figure; change it only if a page shows two maps. */
+  idPrefix?: string;
+  /** Id of the FamilyTour caption list that the animated map follows. */
+  tour?: string;
+  /** The resolved tour steps (tour.ts `resolveTour`), required with `tour`. */
+  steps?: readonly MapStep[];
+}
+
+const { projects, relations, groupOrder, heading, copy, locale, idPrefix = 'fm', tour, steps } = Astro.props;
+if (tour && !steps) throw new Error('FamilyMap: `tour` needs `steps`');
+const data = tour && steps ? JSON.stringify(mapData(projects, relations, groupOrder, steps)) : undefined;
+const pub = publicRelations(projects, relations);
+const lines = (i: number) => edgeLabelLines(copy, pub[i]).length;
+const resolve = textResolver(projects, relations, copy, locale);
+const scenes = (['wide', 'narrow'] as const).map((v) => buildScene(v, projects, relations, groupOrder, lines));
+const nf = (n: number) => String(Math.round(n * 10) / 10);
+const groups = groupOrder
+  .filter((g) => projects.some((p) => p.group === g))
+  .map((g) => ({
+    id: g,
+    title: groupTitle(copy, g),
+    members: projects.filter((p) => p.group === g),
+    edges: pub.filter((r) => projects.some((p) => p.group === g && p.id === r.from))
+  }));
+const linked = new Set(pub.flatMap((r) => [r.from, r.to]));
+---
+
+<figure class="mapfig" data-tour={tour} data-map={data}>
+  <div class="fm-stage">
+  {
+    scenes.map((s) => (
+      <svg
+        class={`fm fm-${s.variant}`}
+        viewBox={`0 0 ${s.width} ${s.height}`}
+        role="img"
+        aria-labelledby={`${idPrefix}-${s.variant}-t`}
+        aria-describedby={`${idPrefix}-${s.variant}-d`}
+      >
+        <title id={`${idPrefix}-${s.variant}-t`}>{heading}</title>
+        <desc id={`${idPrefix}-${s.variant}-d`}>{copy.textAlternative}</desc>
+        <g aria-hidden="true">
+          {s.elements.map((e: El) =>
+            e.tag === 'path' ? (
+              <path class={e.cls} d={e.d} />
+            ) : e.tag === 'circle' ? (
+              <circle class={e.cls} cx={nf(e.cx)} cy={nf(e.cy)} r={nf(e.r)} />
+            ) : e.tag === 'rect' ? (
+              <rect class={e.cls} x={nf(e.x)} y={nf(e.y)} width={nf(e.width)} height={nf(e.height)} rx={nf(e.rx)} />
+            ) : (
+              <text class={e.cls} x={nf(e.x)} y={nf(e.y)}>{resolve(e.text)}</text>
+            )
+          )}
+        </g>
+      </svg>
+    ))
+  }
+  </div>
+  <div class="fm-text">
+    {
+      groups.map((g) => (
+        <div class="fm-tg">
+          <p class="eyebrow fm-th" id={`${idPrefix}-g-${g.id}`}>{g.title}</p>
+          <ul class="fm-tl" aria-labelledby={`${idPrefix}-g-${g.id}`}>
+            {g.members.map((p) => (
+              <li>
+                <span class="fm-tn">{p.name}</span>
+                <span class="fm-vh"> — </span>
+                <span class={linked.has(p.id) ? 'job' : 'job infra'}>{jobOf(copy, p)}</span>
+              </li>
+            ))}
+          </ul>
+          {g.edges.length > 0 && (
+            <ul class="fm-te">
+              {g.edges.map((r) => (
+                <li>
+                  <svg class="rl" viewBox="0 0 56 14" aria-hidden="true" focusable="false">
+                    {r.both ? (
+                      <>
+                        <path class="w" d="M5 7H51" />
+                        <circle class="d" cx="5" cy="7" r="4" />
+                        <circle class="d" cx="51" cy="7" r="4" />
+                      </>
+                    ) : (
+                      <>
+                        <path class="w" d="M5 7H48" />
+                        <circle class="d" cx="5" cy="7" r="4" />
+                        <path class="d" d="M56 7L47 2.5V11.5Z" />
+                      </>
+                    )}
+                  </svg>
+                  <span>{edgeSentence(copy, r)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</figure>
+{
+  tour && (
+    <script>
+      import { boot } from './family-map/flow-boot.ts';
+      boot();
+    </script>
+  )
+}
