@@ -1,6 +1,6 @@
 ---
 import { projects, type Project } from '@/config/projects';
-import { getDictionary, locales, localePath, localeName, localeTags, type Locale } from '@/i18n';
+import { getDictionary, type Locale } from '@/i18n';
 import ProductIcon from './ProductIcon.astro';
 
 interface Props {
@@ -69,10 +69,6 @@ const repoPath = p.repo.replace(/^https?:\/\//, '');
       {p.site && <a href={p.site} rel="noopener" aria-label={`${t.projects.siteLink}: ${p.name}`}>{t.projects.siteLink}</a>}
       {p.release && <a href={p.release.url} rel="noopener" aria-label={`${t.projects.releaseLink} ${p.release.tag} · ${p.name}`}>{t.projects.releaseLink} {p.release.tag}</a>}
       {p.docs && <a href={p.docs} rel="noopener" aria-label={`${t.projects.docsLink}: ${p.name}`}>{t.projects.docsLink}</a>}
-      {locales.filter((l) => l !== locale).map((l) => (
-        <a lang={localeTags[l].lang} hreflang={localeTags[l].lang}
-           href={`${localePath(l, '/projects/')}#${p.id}`} aria-label={`${localeName(l)} · ${p.name}`}>{localeName(l)}</a>
-      ))}
     </div>
   </div>
 </article>
