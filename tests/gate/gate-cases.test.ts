@@ -135,6 +135,9 @@ const regressions: Case[] = [
   { name: 'extra JS file', mutate: (d) => writeFileSync(join(d, '_astro', 'extra.AbCdEfGh.js'), ''), expect: /not in the allowlist/ },
   { name: 'JS gzip budget', mutate: appendJs(`;var z="${Array.from({ length: 40000 }, (_, i) => ((i * 2654435761) >>> 0).toString(36)).join('')}";`), expect: /JavaScript is \d+ bytes gzip/, map: 'on' },
   { name: 'file type not allowed', mutate: (d) => writeFileSync(join(d, 'notes.md'), 'x'), expect: /notes\.md: file type not allowed/ },
+  { name: 'shell script shipped as install.sh', mutate: (d) => writeFileSync(join(d, 'install.sh'), '#!/bin/sh\n'), expect: /install\.sh: file type not allowed/ },
+  { name: 'arbitrary shell script shipped', mutate: (d) => writeFileSync(join(d, 'other.sh'), '#!/bin/sh\n'), expect: /other\.sh: file type not allowed/ },
+  { name: 'shell script rule in _redirects', mutate: (d) => appendFileSync(join(d, '_redirects'), '\n/*.sh https://example.org/x.sh 302\n'), expect: /_redirects: shell-script redirect rule not allowed/ },
   { name: 'base element', mutate: inject('about/index.html', '<base href="https://evil.example/">'), expect: /<base> element/ },
   { name: 'three.js licence missing', mutate: (d) => rmSync(join(d, 'licenses', 'MIT-three.js.txt')), expect: /missing licenses\/MIT-three\.js\.txt/, map: 'on' }
 ];

@@ -10,6 +10,7 @@ import { attr, classes, elements, normalizeText, parseTree, textOf } from './htm
 import { parseMapData } from '../src/components/family-map/map-data.ts';
 import { entity } from '../src/config/entity.ts';
 import { groupOrder, projects, relations, showFamilyMap, showHomeProducts } from '../src/config/projects.ts';
+import { INSTALL_SCRIPT_PATH, INSTALL_SCRIPT_URL } from '../worker/redirect.js';
 
 const dist = process.argv[2] ? resolve(process.argv[2]) : new URL('../dist/', import.meta.url).pathname;
 const SITE_HOST = 'sylvode.org';
@@ -42,6 +43,21 @@ const MARKUP_EXT = new Set(['.html', '.htm', '.xhtml', '.shtml', '.svg', '.xml',
 for (const f of files) {
   const rel = relative(dist, f);
   if (!SHIPPED_EXT.has(extname(f).toLowerCase()) && !SHIPPED_NAMES.has(rel)) problems.push(`${rel}: file type not allowed to ship`);
+}
+
+// Legacy /install.sh compatibility redirect lives strictly in worker/redirect.js
+// (never as a shipped .sh asset and never as a wildcard or branch rule in _redirects).
+const PINNED_INSTALL_URL = /^https:\/\/raw\.githubusercontent\.com\/sylvode\/tensvode\/[0-9a-f]{40}\/scripts\/install\.sh$/;
+if (INSTALL_SCRIPT_PATH !== '/install.sh' || !PINNED_INSTALL_URL.test(INSTALL_SCRIPT_URL)) {
+  problems.push('worker/redirect.js: /install.sh must pin an immutable 40-hex commit raw script URL');
+}
+const redirectsFile = join(dist, '_redirects');
+if (existsSync(redirectsFile)) {
+  for (const line of readFileSync(redirectsFile, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (/\.sh(?:[/?#\s]|$)/i.test(trimmed)) problems.push(`_redirects: shell-script redirect rule not allowed (${trimmed})`);
+  }
 }
 const htmlFiles = files.filter((f) => f.endsWith('.html'));
 const markupFiles = files.filter((f) => MARKUP_EXT.has(extname(f).toLowerCase()));

@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../../worker/index.js';
-import { CANONICAL_ORIGIN, canonicalLocation } from '../../worker/redirect.js';
+import { CANONICAL_ORIGIN, INSTALL_SCRIPT_PATH, INSTALL_SCRIPT_URL, canonicalLocation, installScriptLocation } from '../../worker/redirect.js';
 
 interface Call {
   request: Request;
@@ -107,4 +107,61 @@ test('canonicalLocation returns null only for https on the apex', () => {
   assert.equal(canonicalLocation(new URL('https://sylvode.org/x?y=1')), null);
   assert.equal(canonicalLocation(new URL('https://www.sylvode.org/x?y=1')), 'https://sylvode.org/x?y=1');
   assert.equal(canonicalLocation(new URL('http://sylvode.org/x')), 'https://sylvode.org/x');
+});
+
+test('install script redirect target is pinned to an immutable 40-hex commit on raw.githubusercontent.com', () => {
+  assert.equal(INSTALL_SCRIPT_PATH, '/install.sh');
+  assert.match(INSTALL_SCRIPT_URL, /^https:\/\/raw\.githubusercontent\.com\/sylvode\/tensvode\/[0-9a-f]{40}\/scripts\/install\.sh$/);
+});
+
+test('exact /install.sh on canonical apex returns 302 to the pinned script without touching assets', async () => {
+  for (const url of [
+    'https://sylvode.org/install.sh',
+    'https://sylvode.org/install.sh?foo=bar',
+    'https://sylvode.org/install.sh#x'
+  ]) {
+    const { response, calls } = await run(url, {
+      headers: { 'X-Forwarded-Host': 'evil.example', 'X-Forwarded-Proto': 'http' }
+    });
+    assert.equal(response.status, 302, url);
+    assert.equal(response.headers.get('Location'), INSTALL_SCRIPT_URL, url);
+    assert.equal(response.headers.get('Strict-Transport-Security'), 'max-age=31536000');
+    assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.equal(response.headers.get('Cache-Control'), 'public, max-age=300');
+    assert.equal(response.headers.get('Set-Cookie'), null);
+    assert.equal(calls.length, 0, url);
+  }
+});
+
+test('www and plain http /install.sh canonicalize with 301 first, then resolve to 302', async () => {
+  for (const from of [
+    'https://www.sylvode.org/install.sh',
+    'http://sylvode.org/install.sh',
+    'http://www.sylvode.org/install.sh'
+  ]) {
+    const hop1 = await run(from);
+    assertRedirect(hop1.response, 'https://sylvode.org/install.sh');
+    assert.equal(hop1.calls.length, 0, from);
+    const hop2 = await run(hop1.response.headers.get('Location')!);
+    assert.equal(hop2.response.status, 302, from);
+    assert.equal(hop2.response.headers.get('Location'), INSTALL_SCRIPT_URL, from);
+    assert.equal(hop2.calls.length, 0, from);
+  }
+});
+
+test('non-exact .sh paths are never redirected by the installer rule', async () => {
+  for (const url of [
+    'https://sylvode.org/install.sh/',
+    'https://sylvode.org/zh/install.sh',
+    'https://sylvode.org/ka/install.sh',
+    'https://sylvode.org/other.sh',
+    'https://sylvode.org/scripts/install.sh',
+    'https://sylvode.org/INSTALL.SH'
+  ]) {
+    assert.equal(installScriptLocation(new URL(url)), null, url);
+    const { request, response, calls } = await run(url);
+    assert.equal(calls.length, 1, url);
+    assert.equal(calls[0].request, request, url);
+    assert.equal(response.status, 200);
+  }
 });

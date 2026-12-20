@@ -129,8 +129,9 @@ The site is deployed as Cloudflare Workers static assets: `wrangler.toml`
 serves `dist/` with `public/_headers` (security headers, CSP, caching) and
 `public/_redirects`. A minimal Worker (`worker/index.js`) runs first on every
 request: it answers `www.sylvode.org` and plain-http requests with a 301 to the
-same path and query on `https://sylvode.org`, and passes everything else to the
-assets unchanged. The repository holds no account identifiers or
+same path and query on `https://sylvode.org`, answers the exact legacy path
+`/install.sh` with a 302 to the commit-pinned Tensvode installer script, and
+passes everything else to the assets unchanged. The repository holds no account identifiers or
 credentials; `npm run deploy:dry` and `npm run deploy` (`wrangler deploy`)
 take them from the environment of whoever deploys (`wrangler login`, or
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
