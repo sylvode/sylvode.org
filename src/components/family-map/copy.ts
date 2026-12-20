@@ -40,14 +40,19 @@ export function edgeLabelLines(copy: FamilyMapCopy, r: MapRelation): string[] {
   return splitLabel(need(copy.edgeLabel[k], `edgeLabel.${k}`));
 }
 
-/** Returns the text of a drawing's text element. Group captions are set in capitals. */
+// Scripts whose capitals are not used for emphasis: Georgian Mkhedruli has a
+// capital form (Mtavruli) in Unicode, but setting a caption in it is not
+// Georgian usage, so those captions keep their letters.
+const NO_CAPS = /^ka\b/i;
+
+/** Returns the text of a drawing's text element. Group captions are set in capitals where the script uses them. */
 export function textResolver(projects: MapProject[], relations: MapRelation[], copy: FamilyMapCopy, locale: string) {
   const byId = new Map(projects.map((p) => [p.id, p]));
   const pub = publicRelations(projects, relations);
   return (ref: TextRef): string => {
     switch (ref.kind) {
       case 'group':
-        return groupTitle(copy, ref.group).toLocaleUpperCase(locale);
+        return NO_CAPS.test(locale) ? groupTitle(copy, ref.group) : groupTitle(copy, ref.group).toLocaleUpperCase(locale);
       case 'name':
         return byId.get(ref.id)!.name;
       case 'job':

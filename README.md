@@ -4,9 +4,9 @@ Static community website for the open-source projects maintained by Sylvode LLC.
 Astro 7, plain CSS, TypeScript. No server code, no analytics, no cookies, no
 third-party requests (fonts are self-hosted).
 
-The site has 11 pages: home, About, Projects, Privacy and Terms in English
-(`/`) and Chinese (`/zh/`), plus a bilingual 404 page. It also publishes
-`/.well-known/security.txt` and a sitemap.
+The site has 16 pages: home, About, Projects, Privacy and Terms in English
+(`/`), Chinese (`/zh/`) and Georgian (`/ka/`), plus a trilingual 404 page. It
+also publishes `/.well-known/security.txt` and a sitemap.
 
 The family map section of the home page is off by default: `showFamilyMap`
 in `src/config/projects.ts` is a build-time switch. Off, the site ships no
@@ -80,19 +80,24 @@ npm run check:entity -- --strict   # also fail unless the required slots are set
 ## Projects
 
 The catalogue is `src/config/projects.ts`; descriptions are in
-`src/i18n/en.json` and `src/i18n/zh.json` under `projects.items`. To add a
+`src/i18n/en.json`, `src/i18n/zh.json` and `src/i18n/ka.json` under
+`projects.items`. To add a
 project, append one entry and one description per locale. Descriptions must
 stay within what the project's README states. Relations between projects in
 the catalogue are public and drawn on the family map.
 
 ## Adding a locale
 
-1. Copy `src/i18n/en.json` to `src/i18n/<code>.json` and translate it.
-2. Append `<code>` to `src/i18n/locales.ts`.
+1. Copy `src/i18n/en.json` to `src/i18n/<code>.json` and translate it
+   (`meta.localeLabel` is the language's label in the switcher,
+   `meta.localeName` its full name).
+2. Append `<code>` to `src/i18n/locales.ts` with its `lang` and Open Graph tags.
+3. If the script is not covered by the self-hosted fonts, add a face for it
+   with a `unicode-range` (see the Georgian face in `src/styles/global.css`).
 
 Pages live once under `src/pages/[...lang]/` and are generated for every
 enabled locale. The language switcher appears when more than one locale is
-enabled.
+enabled: one link per other locale, the current one marked, no script.
 
 ## Brand assets
 
@@ -139,7 +144,9 @@ are not covered by either license.
 Third-party files shipped with the site, with their license texts served from
 `public/licenses/`:
 
-- Hanken Grotesk and JetBrains Mono fonts: SIL Open Font License 1.1
-  (`OFL-HankenGrotesk.txt`, `OFL-JetBrainsMono.txt`);
+- Hanken Grotesk, JetBrains Mono and Noto Sans Georgian fonts: SIL Open Font
+  License 1.1 (`OFL-HankenGrotesk.txt`, `OFL-JetBrainsMono.txt`,
+  `OFL-NotoSansGeorgian.txt`); the subsets are made by `scripts/make-fonts.py`,
+  and the Georgian face is fetched only by the Georgian pages and the 404 page;
 - three.js r187, used by the animated family map: MIT (`MIT-three.js.txt`;
   shipped only when the family map is on).

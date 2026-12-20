@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { projects, showFamilyMap, showHomeProducts } from '../../src/config/projects.ts';
@@ -153,6 +153,24 @@ const home: Case[] = [
   { name: 'product card missing on home', mutate: edit('zh/index.html', (s) => s.replace('<a class="pcard"', '<a class="pcardx"')), expect: new RegExp(`expected ${projects.length} product cards, found ${projects.length - 1}`), products: 'on' }
 ];
 
+// The Georgian locale: the same rules hold on /ka/, and the page set is five per locale plus the 404.
+const georgian: Case[] = [
+  { name: 'ka About panel without the city', mutate: edit('ka/about/index.html', (s) => s.replace('<dd>თბილისი</dd>', '<dd>სხვა</dd>')), expect: /ka\/about\/index\.html: company panel lacks the registration city/ },
+  { name: 'ka About panel without the country', mutate: edit('ka/about/index.html', (s) => s.replace('<dd>საქართველო</dd>', '<dd>სხვა</dd>')), expect: /ka\/about\/index\.html: company panel lacks the registration country/ },
+  { name: 'ka About without the security section', mutate: edit('ka/about/index.html', (s) => s.replace('id="security"', 'id="sec"')), expect: /ka\/about\/index\.html: About page lacks a section with id="security"/ },
+  { name: 'legal name in ka body text', mutate: inject('ka/projects/index.html', '<p>Sylvode LLC</p>'), expect: /ka\/projects\/index\.html: "Sylvode LLC" in visible text outside the company panel/ },
+  { name: 'link to /ka/contact/', mutate: inject('ka/about/index.html', '<a href="/ka/contact/">x</a>'), expect: /ka\/about\/index\.html: link to the removed Contact page/ },
+  { name: 'Georgian pricing word', mutate: inject('ka/projects/index.html', '<p>ფასები</p>'), expect: /ka\/projects\/index\.html: forbidden term/ },
+  { name: 'entry module on ka About', mutate: (d) => inject('ka/about/index.html', `<script type="module" src="/_astro/${astro(d, /^FamilyMap\./)}"></script>`)(d), expect: /ka\/about\/index\.html: script .* on a page other than home/, map: 'on' },
+  { name: 'ka home without its module', mutate: edit('ka/index.html', (s) => s.replace(/<script type="module"[^>]*><\/script>/, '')), expect: /ka\/index\.html: expected exactly 1 module script/, map: 'on' },
+  { name: 'ka page missing', mutate: (d) => rmSync(join(d, 'ka/terms/index.html')), expect: /page ka\/terms\/index\.html missing/ },
+  { name: 'page outside the expected set', mutate: (d) => { mkdirSync(join(d, 'ka/extra'), { recursive: true }); writeFileSync(join(d, 'ka/extra/index.html'), readFileSync(join(d, 'ka/terms/index.html'))); }, expect: /ka\/extra\/index\.html: page not in the expected set/ },
+  { name: 'Georgian capitals in ka page', mutate: inject('ka/index.html', '<p>ᲡᲐᲛᲣᲨᲐᲝ</p>'), expect: /ka\/index\.html: Georgian capitals \(Mtavruli\)/ },
+  { name: 'Georgian capitals in the map', mutate: edit('ka/index.html', (s) => s.replace('სამუშაო: ადამიანები, აგენტები და მოდელები</text>', 'ᲡᲐᲛᲣᲨᲐᲝ</text>')), expect: /ka\/index\.html: Georgian capitals \(Mtavruli\)/, map: 'on' },
+  { name: 'Georgian font missing', mutate: (d) => rmSync(join(d, 'fonts/noto-sans-georgian-wght.woff2')), expect: /missing fonts\/noto-sans-georgian-wght\.woff2/ },
+  { name: 'Georgian font licence missing', mutate: (d) => rmSync(join(d, 'licenses/OFL-NotoSansGeorgian.txt')), expect: /missing licenses\/OFL-NotoSansGeorgian\.txt/ }
+];
+
 // A build with the family map off ships no script, no map data and no three.js
 // licence text; each of these brings one back.
 const mapOff: Case[] = [
@@ -181,7 +199,7 @@ const skipFor = (c: Case) =>
   (c.products === 'on' && !showHomeProducts && 'needs a build with the home product cards (showHomeProducts is off)') ||
   (c.products === 'off' && showHomeProducts && 'checks a build without the home product cards (showHomeProducts is on)');
 
-for (const c of [...bypasses, ...regressions, ...home, ...mapOff]) {
+for (const c of [...bypasses, ...regressions, ...home, ...mapOff, ...georgian]) {
   test(`gate fails: ${c.name}`, { skip: skipFor(c) }, () => {
     const dir = mkdtempSync(join(tmpdir(), 'gate-case-'));
     try {

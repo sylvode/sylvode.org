@@ -192,6 +192,14 @@ test('every product has its solids and only the eight products are drawn', () =>
   assert.throws(() => scene('wide', catRelations, unknown), /no solids/);
 });
 
+test('group captions: capitals in English, Georgian keeps Mkhedruli (no Mtavruli)', () => {
+  const ref = { kind: 'group', group: 'work' } as Parameters<ReturnType<typeof textResolver>>[0];
+  const ka = { ...mapCopy, groupWork: 'სამუშაო: ადამიანები, აგენტები და მოდელები' };
+  assert.equal(textResolver(catProjects, catRelations, mapCopy, 'en')(ref), mapCopy.groupWork.toUpperCase());
+  assert.equal(textResolver(catProjects, catRelations, ka, 'ka')(ref), 'სამუშაო: ადამიანები, აგენტები და მოდელები');
+  assert.doesNotMatch(textResolver(catProjects, catRelations, ka, 'ka')(ref), /[\u1c90-\u1cbf]/);
+});
+
 test('helpers', () => {
   assert.equal(fmt(257.9422863), '257.9');
   assert.equal(fmt(-0.01), '0');

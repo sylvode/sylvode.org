@@ -1,6 +1,7 @@
 {
   "meta": {
-    "localeName": "English"
+    "localeName": "English",
+    "localeLabel": "EN"
   },
   "site": {
     "name": "Sylvode",

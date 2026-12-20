@@ -3,7 +3,8 @@ import Base from '@/layouts/Base.astro';
 import { getDictionary, defaultLocale, locales, localePath, localeTags } from '@/i18n';
 
 // Cloudflare serves this one file for every missing path, so the page cannot know the
-// visitor's locale. It shows the default language, then a short block per other locale.
+// visitor's locale. It shows the default language, then a short block per other locale,
+// each marked with its language.
 const locale = defaultLocale;
 const n = getDictionary(locale).notFound;
 const others = locales.filter((l) => l !== defaultLocale);
@@ -11,7 +12,7 @@ const others = locales.filter((l) => l !== defaultLocale);
 
 <Base locale={locale} title={n.title} path="/404.html" switchPath="/" noindex>
   <div class="page">
-    <header class="page-head c8">
+    <header class="page-head c8" lang={localeTags[locale].lang}>
       <p class="eyebrow" aria-hidden="true">404</p>
       <h1>{n.h1}</h1>
       <p class="lead">{n.text}</p>

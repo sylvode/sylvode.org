@@ -66,6 +66,13 @@ const ABOUT_PAGES = new Map(
 );
 for (const a of ABOUT_PAGES.keys()) if (!existsSync(join(dist, a))) problems.push(`about page ${a} missing`);
 for (const h of HOME_PAGES) if (!existsSync(join(dist, h))) problems.push(`home page ${h} missing`);
+// Pages: the same five per locale, plus the one 404 page shared by all.
+const PAGE_PATHS = ['', 'projects/', 'about/', 'privacy/', 'terms/'];
+const WANT_PAGES = new Set(['404.html', ...LOCALES.flatMap((l) => PAGE_PATHS.map((p) => `${l === DEFAULT_LOCALE ? '' : `${l}/`}${p}index.html`))]);
+const gotPages = new Set(htmlFiles.map((f) => relative(dist, f)));
+for (const p of WANT_PAGES) if (!gotPages.has(p)) problems.push(`page ${p} missing`);
+for (const p of gotPages) if (!WANT_PAGES.has(p)) problems.push(`${p}: page not in the expected set (${PAGE_PATHS.length} per locale plus 404.html)`);
+const CONTACT_LINK = new RegExp(`^(?:https://sylvode\\.org)?(?:/(?:${LOCALES.join('|')}))?/contact/?(?:[#?].*)?$`, 'i');
 const HASHED_SCRIPT = /^\/_astro\/[\w.-]+\.[\w-]{8}\.js$/;
 const scriptEntries = new Set();
 // The only JavaScript the site may ship, by role: the family map's entry (the
@@ -132,7 +139,9 @@ function checkMapData(rel, json) {
 
 const forbidden = [
   /\bpricing\b/i, /\b(?:pricing|price|paid|premium|subscription) plans?\b/i, /\bplans? (?:start|from|per)\b/i, /\btrials?\b/i, /\bsubscri(?:be|ption)s?\b/i,
-  /\bbuy\b/i, /\bpurchase\b/i, /\$/, /\bper month\b/i, /fluxpeer\.com/i
+  /\bbuy\b/i, /\bpurchase\b/i, /\$/, /\bper month\b/i, /fluxpeer\.com/i,
+  // Georgian: price, paid, buy/buying, purchase, subscription, trial, per month.
+  /ფას(?:ი|ებ|იან)/, /იყიდ|ყიდვ/, /შეძენ|შეიძინ/, /გამოწერ/, /საცდელ/, /თვეში/
 ];
 const placeholders = [/\bPENDING\b/, /\bTODO\b/, /\bTBD\b/, /\bFIXME\b/, /lorem/i];
 
@@ -311,6 +320,9 @@ for (const file of markupFiles) {
   for (const re of placeholders) {
     if (re.test(src)) problems.push(`${rel}: placeholder text ${re}`);
   }
+  // Georgian is set in Mkhedruli: capitals (Mtavruli) are not used, and the
+  // self-hosted Georgian face does not carry them.
+  if (/[\u1c90-\u1cbf]/.test(text)) problems.push(`${rel}: Georgian capitals (Mtavruli) in visible text`);
   if (els.some((e) => e.name === 'dd' && !e.children.some((c) => c.type === 'element') && !normalizeText(textOf(e)))) problems.push(`${rel}: empty <dd>`);
 
   const title = els.find((e) => e.name === 'title');
@@ -367,7 +379,7 @@ for (const file of markupFiles) {
   for (const el of els.filter((e) => e.name === 'a' || e.name === 'area')) {
     const href = attr(el, 'href');
     if (href === undefined) continue;
-    if (/^(?:https:\/\/sylvode\.org)?(?:\/zh)?\/contact\/?(?:[#?].*)?$/i.test(href.trim())) problems.push(`${rel}: link to the removed Contact page`);
+    if (CONTACT_LINK.test(href.trim())) problems.push(`${rel}: link to the removed Contact page`);
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) {
       if (href.startsWith(`https://${SITE_HOST}`)) {
         const path = href.slice(`https://${SITE_HOST}`.length) || '/';
@@ -382,8 +394,8 @@ for (const file of markupFiles) {
 }
 
 // Fonts, licences, CSS budget, remote URLs in CSS.
-for (const f of ['fonts/hanken-grotesk-latin-wght.woff2', 'fonts/jetbrains-mono-latin-500.woff2',
-  'licenses/OFL-HankenGrotesk.txt', 'licenses/OFL-JetBrainsMono.txt', 'icons/arrow-up-right.svg', 'icons/arrow-right.svg',
+for (const f of ['fonts/hanken-grotesk-latin-wght.woff2', 'fonts/jetbrains-mono-latin-500.woff2', 'fonts/noto-sans-georgian-wght.woff2',
+  'licenses/OFL-HankenGrotesk.txt', 'licenses/OFL-JetBrainsMono.txt', 'licenses/OFL-NotoSansGeorgian.txt', 'icons/arrow-up-right.svg', 'icons/arrow-right.svg',
   'favicon.svg', 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og.png', 'site.webmanifest']) {
   if (!existsSync(join(dist, f))) problems.push(`missing ${f}`);
 }
@@ -394,8 +406,10 @@ if (!showFamilyMap && existsSync(join(dist, THREE_LICENCE))) problems.push(`${TH
 // The CSS budgets are a tripwire against unreviewed growth, not a target to
 // trim to: raising them is a recorded decision, never a reason to drop focus,
 // outline or reduced-motion rules.
-const CSS_BUDGET = 28 * 1024;
-const CSS_GZIP_BUDGET = 7_500;
+// Raised for the third locale (Georgian face, its layout rules, the three-way
+// switcher): about 5% above the size measured then (28,099 raw, 7,577 gzip).
+const CSS_BUDGET = 29_504;
+const CSS_GZIP_BUDGET = 7_960;
 let cssBytes = 0;
 let cssGzip = 0;
 for (const f of files.filter((x) => x.endsWith('.css'))) {

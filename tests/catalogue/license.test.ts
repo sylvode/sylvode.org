@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { projects } from '../../src/config/projects.ts';
 import en from '../../src/i18n/en.json' with { type: 'json' };
 import zh from '../../src/i18n/zh.json' with { type: 'json' };
+import ka from '../../src/i18n/ka.json' with { type: 'json' };
 
 // The identifiers the catalogue uses, from the SPDX license list.
 const SPDX_IDS = new Set(['MIT', 'Apache-2.0', 'BSD-3-Clause', 'AGPL-3.0-only', 'AGPL-3.0-or-later']);
@@ -26,7 +27,7 @@ test('every license is an SPDX expression of listed identifiers joined by OR or 
 });
 
 test('license scopes and exceptions resolve in every dictionary; English and Chinese differ', () => {
-  for (const dict of [en, zh]) {
+  for (const dict of [en, zh, ka]) {
     const L = dict.projects.license;
     for (const p of projects) {
       for (const part of p.license) {

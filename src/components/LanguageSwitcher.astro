@@ -1,5 +1,5 @@
 ---
-import { locales, localePath, localeName, localeTags, getDictionary, type Locale } from '@/i18n';
+import { locales, localePath, localeName, localeLabel, localeTags, getDictionary, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
@@ -7,18 +7,31 @@ interface Props {
 }
 const { locale, path } = Astro.props;
 const t = getDictionary(locale);
-// Other configured locales, each by its own name. With one locale nothing is rendered.
-const others = locales.filter((l) => l !== locale);
+// Every configured locale by its own short label, in the order of locales.ts:
+// the current one marked and not a link, the others linking to the same page
+// in that language, named in full where the label is short ("EN", "English").
+// No script. With one locale nothing is rendered.
+const items = locales.map((l) => {
+  const label = localeLabel(l);
+  const name = localeName(l);
+  return { l, label, href: localePath(l, path), tag: localeTags[l].lang, name: name === label ? undefined : name };
+});
 ---
 
 {
-  others.length > 0 && (
+  locales.length > 1 && (
     <nav class="lang-switch" aria-label={t.footer.language}>
-      {others.map((l) => (
-        <a href={localePath(l, path)} hreflang={localeTags[l].lang} lang={localeTags[l].lang}>
-          {localeName(l)}
-        </a>
-      ))}
+      {items.map((i) =>
+        i.l === locale ? (
+          <span aria-current="true" lang={i.tag}>
+            {i.label}
+          </span>
+        ) : (
+          <a href={i.href} hreflang={i.tag} lang={i.tag} aria-label={i.name}>
+            {i.label}
+          </a>
+        )
+      )}
     </nav>
   )
 }

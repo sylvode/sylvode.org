@@ -19,6 +19,11 @@ export function localeName(locale: Locale): string {
   return getDictionary(locale).meta.localeName;
 }
 
+// Short visible label for the language switcher (e.g. "EN"); localeName is its accessible name.
+export function localeLabel(locale: Locale): string {
+  return getDictionary(locale).meta.localeLabel;
+}
+
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
