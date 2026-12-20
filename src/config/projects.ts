@@ -21,12 +21,17 @@ export interface Project {
   repo: string; // https URL
   site?: string;
   docs?: string;
+  release?: { tag: string; url: string };
+  relatedId?: string; // optional catalogue cross-link, separate from the map's task and message flows
   upstream?: { name: string; url: string }; // set when the project is a fork
   tag?: Tag;
   textKey: string; // key under projects.items in the dictionary
 }
 
 export const groupOrder: Group[] = ['work', 'infra'];
+
+const tvRepo = 'https://github.com/sylvode/tensvode';
+const tvTag = 'v0.5.0';
 
 export const projects: Project[] = [
   {
@@ -61,7 +66,19 @@ export const projects: Project[] = [
     site: 'https://openprx.dev/prx',
     docs: 'https://docs.openprx.dev/en/prx/',
     upstream: { name: 'ZeroClaw', url: 'https://github.com/zeroclaw-labs/zeroclaw' },
+    relatedId: 'tensvode',
     textKey: 'openprx'
+  },
+  {
+    id: 'tensvode',
+    name: 'Tensvode',
+    group: 'work',
+    license: [{ spdx: 'Apache-2.0' }],
+    repo: tvRepo,
+    docs: `${tvRepo}/blob/${tvTag}/docs/CLI_AND_SERVER.md`,
+    release: { tag: tvTag, url: `${tvRepo}/releases/tag/${tvTag}` },
+    relatedId: 'openprx',
+    textKey: 'tensvode'
   },
   {
     id: 'fluxpeer',
@@ -136,6 +153,7 @@ export const tour: TourStep[] = [
   { introduces: ['sylvode'], flows: [], caption: 'home.map.tour.sylvode' },
   { introduces: ['openprx'], flows: ['sylvodeOpenprx'], caption: 'home.map.edge.sylvodeOpenprx' },
   { introduces: [], flows: ['openprxRamflux'], caption: 'home.map.edge.openprxRamflux' },
+  { introduces: ['tensvode'], flows: [], caption: 'home.map.tour.tensvode' },
   { introduces: ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa'], flows: [], caption: 'home.map.tour.infra' }
 ];
 

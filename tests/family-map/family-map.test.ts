@@ -169,23 +169,25 @@ test('a public relation that cannot be drawn in a row fails the build', () => {
   // A Sylvode -> Ramflux edge closes a cycle with the two current edges.
   const cycle = [...catRelations, { from: 'sylvode', to: 'ramflux', both: false, public: true, textKey: 'home.map.edge.x' }];
   assert.throws(() => scene('wide', cycle), /cycle/);
+  const branch = [...catRelations, { from: 'openprx', to: 'tensvode', both: false, public: true, textKey: 'provider' }];
+  assert.throws(() => relationChain(catProjects, branch, catGroupOrder), /more than two public relations/);
   const cross = [...catRelations, { from: 'fenfa', to: 'openprx', both: false, public: true, textKey: 'home.map.edge.x' }];
   assert.throws(() => scene('wide', cross), /crosses groups/);
 });
 
-test('row order follows the relation chain: Sylvode, OpenPRX, Ramflux; infra in catalogue order', () => {
+test('row order keeps the chain first, then Tensvode, with infra in catalogue order', () => {
   const work = catProjects.filter((p) => p.group === 'work');
   const pub = catRelations.filter((r) => r.public);
-  assert.deepEqual(rowOrder(work, pub).map((p) => p.id), ['sylvode', 'openprx', 'ramflux']);
+  assert.deepEqual(rowOrder(work, pub).map((p) => p.id), ['sylvode', 'openprx', 'ramflux', 'tensvode']);
   const infra = catProjects.filter((p) => p.group === 'infra');
   assert.deepEqual(rowOrder(infra, []).map((p) => p.id), ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa']);
 });
 
-test('every product has its solids and only the seven products are drawn', () => {
+test('every product has its solids and only the eight products are drawn', () => {
   const s = scene('wide');
   const resolve = textResolver(catProjects, catRelations, mapCopy, 'en');
   const names = s.elements.filter((e) => e.cls === 'fm-name').map((e) => (e.tag === 'text' ? resolve(e.text) : ''));
-  assert.deepEqual(names.sort(), ['Fenfa', 'Fluxpeer', 'OpenPRX', 'PRX-SD', 'PRX-WAF', 'Ramflux', 'Sylvode']);
+  assert.deepEqual(names.sort(), ['Fenfa', 'Fluxpeer', 'OpenPRX', 'PRX-SD', 'PRX-WAF', 'Ramflux', 'Sylvode', 'Tensvode']);
   const unknown = [...catProjects, { id: 'not-a-product', name: 'Not a product', group: 'infra', repo: 'https://example.org/x', textKey: 'notAProduct' }];
   assert.throws(() => scene('wide', catRelations, unknown), /no solids/);
 });
@@ -300,7 +302,7 @@ test('animated map: same products and public relations as the SVG, no edges amon
     const svgNames = s.elements.filter((e) => e.cls === 'fm-name').map((e) => (e.tag === 'text' ? resolve(e.text) : '')).sort();
     const nodeNames = m.nodes.map((n) => catProjects.find((p) => p.id === n.id)!.name).sort();
     assert.deepEqual(nodeNames, svgNames);
-    assert.equal(m.nodes.length, 7);
+    assert.equal(m.nodes.length, catProjects.length);
     assert.deepEqual(
       m.edges.map((e) => `${e.from}>${e.to}:${e.both}`).sort(),
       s.edges.map((e) => `${e.from}>${e.to}:${e.both}`).sort()
@@ -345,8 +347,8 @@ test('tour: every product introduced exactly once, flows only along public relat
     for (const f of s.flows) assert.ok(!infra.has(pub[f].from) && !infra.has(pub[f].to));
     if (s.introduces.some((id) => infra.has(id))) assert.deepEqual(s.flows, []);
   }
-  // The story order: Ramflux, Sylvode, OpenPRX (Sylvode -> OpenPRX), the loop, the ground layer.
-  assert.deepEqual(steps.map((s) => s.introduces), [['ramflux'], ['sylvode'], ['openprx'], [], ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa']]);
+  // The story order: Ramflux, Sylvode, OpenPRX (Sylvode -> OpenPRX), the loop, Tensvode, the ground layer.
+  assert.deepEqual(steps.map((s) => s.introduces), [['ramflux'], ['sylvode'], ['openprx'], [], ['tensvode'], ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa']]);
   // Step 4's caption names OpenPRX and Ramflux only, so it emphasises exactly those.
   assert.deepEqual([...steps[3].emphasis].sort(), ['openprx', 'ramflux']);
   assert.deepEqual(
@@ -356,6 +358,7 @@ test('tour: every product introduced exactly once, flows only along public relat
       en.home.map.tour.sylvode,
       en.home.map.edge.sylvodeOpenprx,
       en.home.map.edge.openprxRamflux,
+      en.home.map.tour.tensvode,
       en.home.map.tour.infra
     ]
   );
@@ -364,12 +367,14 @@ test('tour: every product introduced exactly once, flows only along public relat
 test('tour validation fails loudly', () => {
   const twice = tour.map((s, i) => (i === 1 ? { ...s, introduces: ['ramflux'] } : s));
   assert.throws(() => resolveTour(catProjects, catRelations, twice), /introduced by steps 1 and 2/);
-  const missing = tour.filter((_, i) => i !== 4);
+  const missing = tour.filter((s) => !s.introduces.includes('fluxpeer'));
   assert.throws(() => resolveTour(catProjects, catRelations, missing), /no step introduces "fluxpeer"/);
-  const hidden = tour.map((s, i) => (i === 4 ? { ...s, flows: ['x'] } : s));
+  const noTv = tour.filter((s) => !s.introduces.includes('tensvode'));
+  assert.throws(() => resolveTour(catProjects, catRelations, noTv), /no step introduces "tensvode"/);
+  const hidden = tour.map((s) => (s.introduces.includes('fluxpeer') ? { ...s, flows: ['x'] } : s));
   assert.throws(() => resolveTour(catProjects, catRelations, hidden), /not a public relation/);
   // Infrastructure products have no public relation: a flow in their step is refused.
-  const extraFlow = tour.map((s, i) => (i === 4 ? { ...s, flows: ['sylvodeOpenprx'] } : s));
+  const extraFlow = tour.map((s) => (s.introduces.includes('fluxpeer') ? { ...s, flows: ['sylvodeOpenprx'] } : s));
   assert.throws(() => resolveTour(catProjects, catRelations, extraFlow), /without a public relation/);
   const noFlow = tour.map((s) => ({ ...s, flows: s.flows.filter((f) => f !== 'openprxRamflux') }));
   assert.throws(() => resolveTour(catProjects, catRelations, noFlow), /never flows/);
@@ -448,7 +453,7 @@ test('map data: only ids, groups, the public relations reduced to four fields, a
   }
 });
 
-test('map data: the client\'s scene and model equal the SVG\'s (seven products, two public relations)', () => {
+test('map data: the client\'s scene and model equal the SVG\'s (eight products, two public relations)', () => {
   const d = parseMapData(JSON.stringify(clientData()));
   const rels = drawnRelations(d);
   for (const v of ['wide', 'narrow'] as const) {
@@ -456,7 +461,7 @@ test('map data: the client\'s scene and model equal the SVG\'s (seven products, 
     const client = buildScene(v, d.products, rels, d.groups, () => 2);
     const fromSvg = flowModel(svg, catProjects, catRelations);
     const fromClient = flowModel(client, d.products, rels);
-    assert.equal(fromClient.nodes.length, 7);
+    assert.equal(fromClient.nodes.length, catProjects.length);
     assert.equal(fromClient.edges.length, 2);
     assert.deepEqual(fromClient.nodes.map((n) => n.id), fromSvg.nodes.map((n) => n.id));
     assert.deepEqual(

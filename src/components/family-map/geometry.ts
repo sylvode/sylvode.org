@@ -84,6 +84,7 @@ export const SOLIDS: Record<string, Solids> = {
   sylvode: { boxes: [[26, 26, 24, 96, 8, 0], [60, 26, 24, 70, 8, 0], [94, 26, 24, 44, 8, 0]] },
   ramflux: { boxes: [[30, 66, 62, 46, 10, 0], [70, 26, 54, 40, 10, 16]] },
   openprx: { boxes: [[40, 40, 70, 70, 18, 0], [52, 52, 22, 22, 18, 18], [82, 82, 22, 22, 18, 18]] },
+  tensvode: { boxes: [[29, 29, 40, 40, 16, 0], [81, 29, 40, 40, 16, 0], [29, 81, 40, 40, 16, 0], [81, 81, 40, 40, 16, 0]] },
   fluxpeer: {
     boxes: [[26, 30, 20, 20, 16, 0], [102, 46, 20, 20, 16, 0], [50, 102, 20, 20, 16, 0]],
     links: [[0, 1], [1, 2], [2, 0]]
@@ -131,7 +132,7 @@ const SPEC: Record<Variant, VariantSpec> = {
     zoneGap: 24,
     bottomPad: 12,
     rows: {
-      work: { w: 150, h: 30, pitch: 420, head: 128, tail: 208 },
+      work: { w: 108, h: 22, pitch: 310, head: 128, tail: 160 },
       infra: { w: 100, h: 22, pitch: 270, head: 128, tail: 152 }
     }
   },

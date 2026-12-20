@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { showFamilyMap, showHomeProducts } from '../../src/config/projects.ts';
+import { projects, showFamilyMap, showHomeProducts } from '../../src/config/projects.ts';
 
 const root = new URL('../../', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -150,7 +150,7 @@ const home: Case[] = [
     expect: /product cards while the home products are off/,
     products: 'off'
   },
-  { name: 'product card missing on home', mutate: edit('zh/index.html', (s) => s.replace('<a class="pcard"', '<a class="pcardx"')), expect: /expected 7 product cards, found 6/, products: 'on' }
+  { name: 'product card missing on home', mutate: edit('zh/index.html', (s) => s.replace('<a class="pcard"', '<a class="pcardx"')), expect: new RegExp(`expected ${projects.length} product cards, found ${projects.length - 1}`), products: 'on' }
 ];
 
 // A build with the family map off ships no script, no map data and no three.js

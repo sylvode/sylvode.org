@@ -1,6 +1,6 @@
 ---
-import type { Project } from '@/config/projects';
-import { getDictionary, type Locale } from '@/i18n';
+import { projects, type Project } from '@/config/projects';
+import { getDictionary, locales, localePath, localeName, localeTags, type Locale } from '@/i18n';
 import ProductIcon from './ProductIcon.astro';
 
 interface Props {
@@ -10,6 +10,11 @@ interface Props {
 const { project: p, locale } = Astro.props;
 const t = getDictionary(locale);
 const item = (t.projects.items as Record<string, { role: string; text: string }>)[p.textKey];
+const related = projects.find((entry) => entry.id === p.relatedId);
+const parts = related ? item.text.split(related.name) : [item.text];
+if (p.relatedId && (!related || related === p || parts.length !== 2)) {
+  throw new Error(`Expected one reference to ${p.relatedId} in ${locale} project ${p.id}`);
+}
 const job = (t.home.map.job as Record<string, string>)[p.textKey];
 // The license as SPDX expressions (never translated), each with the part of
 // the project it covers in the page's language. Hyphenated identifiers
@@ -45,7 +50,7 @@ const repoPath = p.repo.replace(/^https?:\/\//, '');
     }
   </div>
   <div class="prod-body">
-    <p class="text">{item.text}</p>
+    <p class="text">{parts[0]}{related && <a class="textlink" href={`#${related.id}`}>{related.name}</a>}{parts[1]}</p>
     <dl class="meta">
       <dt>{t.projects.licenseLabel}</dt>
       <dd>
@@ -62,7 +67,12 @@ const repoPath = p.repo.replace(/^https?:\/\//, '');
     <div class="links">
       <a href={p.repo} rel="noopener" aria-label={`${t.projects.repoLink}: ${p.name}`}>{t.projects.repoLink}</a>
       {p.site && <a href={p.site} rel="noopener" aria-label={`${t.projects.siteLink}: ${p.name}`}>{t.projects.siteLink}</a>}
+      {p.release && <a href={p.release.url} rel="noopener" aria-label={`${t.projects.releaseLink} ${p.release.tag} · ${p.name}`}>{t.projects.releaseLink} {p.release.tag}</a>}
       {p.docs && <a href={p.docs} rel="noopener" aria-label={`${t.projects.docsLink}: ${p.name}`}>{t.projects.docsLink}</a>}
+      {locales.filter((l) => l !== locale).map((l) => (
+        <a lang={localeTags[l].lang} hreflang={localeTags[l].lang}
+           href={`${localePath(l, '/projects/')}#${p.id}`} aria-label={`${localeName(l)} · ${p.name}`}>{localeName(l)}</a>
+      ))}
     </div>
   </div>
 </article>
