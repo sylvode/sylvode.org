@@ -26,7 +26,7 @@ const LATIN_WORDS = new Set([
   'Sylvode', 'Ramflux', 'OpenPRX', 'OpenPR', 'Tensvode', 'Fluxpeer', 'PRX-WAF', 'PRX-SD', 'Fenfa', 'sylvode', 'openprx', 'ramfluxhq', 'fluxpeer',
   'GitHub', 'Cloudflare', 'Rust', 'Go', 'Swift', 'Kotlin', 'Signal', 'Telegram', 'Slack', 'WireGuard', 'Pingora', 'Rhai',
   'OWASP', 'CRS', 'ModSecurity', 'CrowdSec', 'WASM', 'MCP', 'CLI', 'SDK', 'REST', 'API', 'YARA', 'Linux', 'macOS', 'Windows',
-  'iOS', 'Android', 'QR', 'SQLite', 'IP', 'AI', 'mesh', 'runner', 'tv', 'tv-train', 'LoRA', 'TLS', 'X25519MLKEM768'
+  'iOS', 'Android', 'QR', 'SQLite', 'IP', 'AI', 'mesh', 'runner', 'tv', 'tv-train', 'LoRA', 'TLS', 'TCP', 'X25519MLKEM768', 'ML-DSA-65', 'FIPS'
 ]);
 const LATIN_WORD = /[A-Za-z][A-Za-z0-9.‑-]*[A-Za-z0-9]|[A-Za-z]/g;
 const CJK = /[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef]/;

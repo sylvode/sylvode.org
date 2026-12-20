@@ -163,7 +163,7 @@
       },
       "fluxpeer": {
         "role": "A private network between your own machines.",
-        "text": "Self-hostable mesh networking for devices, servers and private services: direct peer-to-peer where possible, relay where not, WireGuard-compatible. Split-tunnel by default: you choose what is routed. Control and relay servers are part of the repository. Control and relay links support optional post-quantum hybrid TLS (X25519MLKEM768) under versioned security policies."
+        "text": "Self-hostable mesh networking for devices, servers and private services: direct peer-to-peer where possible, relay where not, WireGuard-compatible. Split-tunnel by default: you choose what is routed. Control and relay servers are part of the repository. Supports post-quantum hybrid TLS (X25519MLKEM768) on control and relay links, end-to-end peer hybrid confidentiality over direct TCP or blind relay tunnels, and ML-DSA-65 device authentication under versioned security policies (no FIPS 140 certification claim)."
       },
       "prxWaf": {
         "role": "A filter in front of your web applications.",
