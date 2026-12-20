@@ -14,24 +14,37 @@ const t = getDictionary(locale);
 const items = locales.map((l) => {
   const label = localeLabel(l);
   const name = localeName(l);
-  return { l, label, href: localePath(l, path), tag: localeTags[l].lang, name: name === label ? undefined : name };
+  return { l, label, name, href: localePath(l, path), tag: localeTags[l].lang };
 });
+const current = items.find((i) => i.l === locale) ?? items[0];
 ---
 
 {
   locales.length > 1 && (
     <nav class="lang-switch" aria-label={t.footer.language}>
-      {items.map((i) =>
-        i.l === locale ? (
-          <span aria-current="true" lang={i.tag}>
-            {i.label}
-          </span>
-        ) : (
-          <a href={i.href} hreflang={i.tag} lang={i.tag} aria-label={i.name}>
-            {i.label}
-          </a>
-        )
-      )}
+      <details class="lang-dd">
+        <summary class="lang-btn" aria-label={`${t.footer.language}: ${current.name}`}>
+          <span lang={current.tag}>{current.label}</span>
+          <svg class="lang-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <ul class="lang-menu">
+          {items.map((i) => (
+            <li>
+              {i.l === locale ? (
+                <span aria-current="true" lang={i.tag}>
+                  {i.name}
+                </span>
+              ) : (
+                <a href={i.href} hreflang={i.tag} lang={i.tag}>
+                  {i.name}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </details>
     </nav>
   )
 }
