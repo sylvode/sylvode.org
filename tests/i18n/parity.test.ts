@@ -51,7 +51,7 @@ test('tour control: each visible label begins its accessible name (WCAG 2.5.3)',
 
 test('zh body copy binds "AI 代理" so it never splits across lines', () => {
   const zh = load('zh') as any;
-  const body = [zh.home.groups.work.lead, zh.home.why[3].text, zh.about.whyText1, zh.about.whyText2, zh.projects.items.sylvode.role, zh.projects.items.openprx.role];
+  const body = [zh.home.groups.work.lead, zh.home.why[3].text, zh.about.whyText1, zh.about.whyText2, zh.projects.items.sylvode.role, zh.projects.items.prx.role];
   for (const s of body) {
     assert.ok(!s.includes('AI 代理'), s);
     assert.ok(s.includes('AI 代⁠理'), s);

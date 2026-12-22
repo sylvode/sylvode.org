@@ -11,8 +11,9 @@ interface Props {
 const { locale, current, path } = Astro.props;
 const t = getDictionary(locale);
 const links = [
-  { key: 'projects', href: localePath(locale, '/projects/'), label: t.nav.projects },
-  { key: 'about', href: localePath(locale, '/about/'), label: t.nav.about }
+  { key: 'projects', href: localePath(locale, '/projects/'), label: t.nav.projects, external: false },
+  { key: 'docs', href: `https://docs.sylvode.org/${locale}/`, label: t.nav.docs, external: true },
+  { key: 'about', href: localePath(locale, '/about/'), label: t.nav.about, external: false }
 ];
 ---
 
@@ -25,7 +26,7 @@ const links = [
     <nav class="nav" aria-label={t.nav.label}>
       {
         links.map((l) => (
-          <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>
+          <a href={l.href} rel={l.external ? 'noopener' : undefined} aria-current={current === l.key ? 'page' : undefined}>
             {l.label}
           </a>
         ))

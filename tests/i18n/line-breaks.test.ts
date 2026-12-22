@@ -34,8 +34,8 @@ test('zh licence scope labels keep their words whole', () => {
   assert.ok(s.coreComponents.includes(`服${WJ}务${WJ}器`), s.coreComponents);
 });
 
-test('zh work intro: the agents run by OpenPRX take part in both', () => {
-  assert.equal(zh.home.groups.work.lead, `人在 Ramflux 中交流，工作与决策保存在 Sylvode 中，OpenPRX 运行的 AI\u00a0代${WJ}理参与这两处的协作。Tensvode 在本地运行模型。`);
+test('zh work intro: the agents run by PRX take part in both', () => {
+  assert.equal(zh.home.groups.work.lead, `人在 Ramflux 中交流，工作与决策保存在 Sylvode 中，PRX 运行的 AI\u00a0代${WJ}理参与这两处的协作。Tensvode 在本地运行模型。`);
 });
 
 test('zh headings are not set keep-all (one long run would break at its last glyph)', () => {

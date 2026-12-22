@@ -24,6 +24,7 @@ const links = [
       <p>{t.footer.statement}</p>
     </div>
     <nav class="foot-links" aria-label={t.footer.label}>
+      <a href={`https://docs.sylvode.org/${locale}/`} rel="noopener">{t.nav.docs}</a>
       {
         links.map((l) => (
           <a href={localePath(locale, l.path)} aria-current={path === l.path ? 'page' : undefined}>

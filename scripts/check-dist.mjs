@@ -155,7 +155,7 @@ function checkMapData(rel, json) {
 
 const forbidden = [
   /\bpricing\b/i, /\b(?:pricing|price|paid|premium|subscription) plans?\b/i, /\bplans? (?:start|from|per)\b/i, /\btrials?\b/i, /\bsubscri(?:be|ption)s?\b/i,
-  /\bbuy\b/i, /\bpurchase\b/i, /\$/, /\bper month\b/i, /fluxpeer\.com/i,
+  /\bbuy\b/i, /\bpurchase\b/i, /\$/, /\bper month\b/i, /fluxpeer\.com/i, /openprx/i, /\bprx-(?:waf|sd)\b/i,
   // Georgian: price, paid, buy/buying, purchase, subscription, trial, per month.
   /ფას(?:ი|ებ|იან)/, /იყიდ|ყიდვ/, /შეძენ|შეიძინ/, /გამოწერ/, /საცდელ/, /თვეში/
 ];
@@ -328,7 +328,7 @@ for (const file of markupFiles) {
   const body = els.find((e) => e.name === 'body') ?? tree;
   const text = normalizeText(textOf(body));
   for (const re of forbidden) {
-    if (re.test(text) || (re.source.includes('fluxpeer') && re.test(src))) {
+    if (re.test(text) || ((re.source.includes('fluxpeer') || re.source.includes('openprx') || re.source.includes('prx-')) && re.test(src))) {
       forbiddenWords++;
       problems.push(`${rel}: forbidden term ${re}`);
     }

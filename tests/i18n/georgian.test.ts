@@ -23,7 +23,7 @@ function strings(v: unknown, at = ''): [string, string][] {
 // few technical terms Georgian developers use untranslated.
 const LATIN_PHRASES = ['Ramflux App Store', 'CC BY 4.0', 'pull request', 'SECURITY.md', 'sylvode.org', 'Sylvode LLC', 'local-first', 'peer-to-peer', 'ad-hoc'];
 const LATIN_WORDS = new Set([
-  'Sylvode', 'Ramflux', 'OpenPRX', 'OpenPR', 'Tensvode', 'Fluxpeer', 'PRX-WAF', 'PRX-SD', 'Fenfa', 'sylvode', 'openprx', 'ramfluxhq', 'fluxpeer',
+  'Sylvode', 'Ramflux', 'PRX', 'OpenPR', 'Tensvode', 'Fluxpeer', 'WAF', 'SD', 'Dist', 'Plugins', 'Docs', 'sylvode', 'ramfluxhq', 'fluxpeer',
   'GitHub', 'Cloudflare', 'Rust', 'Go', 'Swift', 'Kotlin', 'Signal', 'Telegram', 'Slack', 'WireGuard', 'Pingora', 'Rhai',
   'OWASP', 'CRS', 'ModSecurity', 'CrowdSec', 'WASM', 'MCP', 'CLI', 'SDK', 'REST', 'API', 'YARA', 'Linux', 'macOS', 'Windows',
   'iOS', 'Android', 'QR', 'SQLite', 'IP', 'AI', 'mesh', 'runner', 'tv', 'tv-train', 'LoRA', 'TLS', 'TCP', 'X25519MLKEM768', 'ML-DSA-65', 'FIPS'

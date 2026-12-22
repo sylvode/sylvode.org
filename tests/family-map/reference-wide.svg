@@ -1,6 +1,6 @@
 <svg class="fm fm-wide" viewBox="0 0 1192 604" role="img" aria-labelledby="fm-wide-t" aria-describedby="fm-wide-d" xmlns="http://www.w3.org/2000/svg">
   <title id="fm-wide-t">How the projects fit together</title>
-  <desc id="fm-wide-d">Work: people, agents and models — Ramflux (talk), Sylvode (plan and decide), OpenPRX (run agents), Tensvode (run models). Sylvode delivers tasks and events to OpenPRX; OpenPRX agents take part in Ramflux conversations. Network, protection and delivery — Fluxpeer (connect), PRX-WAF (protect web services), PRX-SD (protect hosts), Fenfa (ship builds); each runs on its own.</desc>
+  <desc id="fm-wide-d">Work: people, agents and models — Ramflux (talk), Sylvode (plan and decide), PRX (run agents), Tensvode (run models). Sylvode delivers tasks and events to PRX; PRX agents take part in Ramflux conversations. Network, protection and delivery — Fluxpeer (connect), WAF (protect web services), SD (protect hosts), Dist (ship builds); each runs on its own.</desc>
   <g aria-hidden="true">
     <rect class="fm-zone" x="20.5" y="0.5" width="1159" height="287" rx="16" fill="none" stroke="#8e8e8e" stroke-width="1" stroke-dasharray="4 5"/>
     <circle class="fm-gdot" cx="44" cy="27" r="3" fill="#1f6b45"/>
@@ -65,7 +65,7 @@
     <text class="fm-edge" x="600" y="226" text-anchor="middle" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1f6b45">in conversations</text>
     <text class="fm-name" x="137.5" y="82" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">Sylvode</text>
     <text class="fm-job" x="137.5" y="100" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Plan and decide</text>
-    <text class="fm-name" x="445.8" y="82" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">OpenPRX</text>
+    <text class="fm-name" x="445.8" y="82" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">PRX</text>
     <text class="fm-job" x="445.8" y="100" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Run agents</text>
     <text class="fm-name" x="754.2" y="82" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">Ramflux</text>
     <text class="fm-job" x="754.2" y="100" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Talk</text>
@@ -125,11 +125,11 @@
     <path class="fm-darrow" d="M1017.7 488.7L1037.3 500L1043.1 496.7L1046.6 509.3L1024.6 507.3L1030.4 504L1010.8 492.7Z" fill="#1f6b45"/>
     <text class="fm-name" x="195" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">Fluxpeer</text>
     <text class="fm-job" x="195" y="412" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Connect</text>
-    <text class="fm-name" x="465" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">PRX-WAF</text>
+    <text class="fm-name" x="465" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">WAF</text>
     <text class="fm-job" x="465" y="412" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Protect web services</text>
-    <text class="fm-name" x="735" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">PRX-SD</text>
+    <text class="fm-name" x="735" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">SD</text>
     <text class="fm-job" x="735" y="412" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Protect hosts</text>
-    <text class="fm-name" x="1005" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">Fenfa</text>
+    <text class="fm-name" x="1005" y="394" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="16" font-weight="650" fill="#161616">Dist</text>
     <text class="fm-job" x="1005" y="412" text-anchor="middle" font-family="Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif" font-size="13" fill="#585858">Ship builds</text>
   </g>
 </svg>

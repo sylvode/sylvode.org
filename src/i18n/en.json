@@ -22,7 +22,8 @@
     "projects": "Projects",
     "about": "About",
     "label": "Main navigation",
-    "home": "Sylvode, home"
+    "home": "Sylvode, home",
+    "docs": "Docs"
   },
   "footer": {
     "label": "Footer",
@@ -43,7 +44,7 @@
     "why": [
       {
         "title": "Run it yourself.",
-        "text": "Build each project from source and run it on your own machines. For example, you can run a model locally with Tensvode and let OpenPRX use it."
+        "text": "Build each project from source and run it on your own machines. For example, you can run a model locally with Tensvode and let PRX use it."
       },
       {
         "title": "Read how it works.",
@@ -55,7 +56,7 @@
       },
       {
         "title": "Agents under the same rules.",
-        "text": "In Sylvode, Ramflux and OpenPRX, an AI agent acts under its own identity and within permissions that a person grants."
+        "text": "In Sylvode, Ramflux and PRX, an AI agent acts under its own identity and within permissions that a person grants."
       }
     ],
     "mapHeading": "How the projects fit together",
@@ -66,28 +67,28 @@
       "job": {
         "ramflux": "Talk",
         "sylvode": "Plan and decide",
-        "openprx": "Run agents",
+        "prx": "Run agents",
         "tensvode": "Run models",
         "fluxpeer": "Connect",
-        "prxWaf": "Protect web services",
-        "prxSd": "Protect hosts",
-        "fenfa": "Ship builds"
+        "waf": "Protect web services",
+        "sd": "Protect hosts",
+        "dist": "Ship builds"
       },
       "edge": {
-        "sylvodeOpenprx": "Sylvode delivers tasks and events to OpenPRX.",
-        "openprxRamflux": "OpenPRX agents take part in Ramflux conversations."
+        "sylvodePrx": "Sylvode delivers tasks and events to PRX.",
+        "prxRamflux": "PRX agents take part in Ramflux conversations."
       },
       "edgeLabel": {
-        "sylvodeOpenprx": "delivers tasks and events",
-        "openprxRamflux": "agents take part in conversations"
+        "sylvodePrx": "delivers tasks and events",
+        "prxRamflux": "agents take part in conversations"
       },
-      "textAlternative": "Work: people, agents and models — Ramflux (talk), Sylvode (plan and decide), OpenPRX (run agents), Tensvode (run models). Sylvode delivers tasks and events to OpenPRX; OpenPRX agents take part in Ramflux conversations. Network, protection and delivery — Fluxpeer (connect), PRX-WAF (protect web services), PRX-SD (protect hosts), Fenfa (ship builds); each runs on its own.",
+      "textAlternative": "Work: people, agents and models — Ramflux (talk), Sylvode (plan and decide), PRX (run agents), Tensvode (run models). Sylvode delivers tasks and events to PRX; PRX agents take part in Ramflux conversations. Network, protection and delivery — Fluxpeer (connect), WAF (protect web services), SD (protect hosts), Dist (ship builds); each runs on its own.",
       "tour": {
         "label": "The family, step by step",
         "ramflux": "People and AI participants talk in Ramflux.",
         "sylvode": "Work, decisions and records are kept in Sylvode.",
         "tensvode": "Tensvode runs models on your own hardware.",
-        "infra": "Fluxpeer, PRX\u2011WAF, PRX\u2011SD and Fenfa have no dependency on the other projects.",
+        "infra": "Fluxpeer, WAF, SD and Dist have no dependency on the other projects.",
         "pause": "Pause the tour",
         "play": "Play the tour",
         "pauseShort": "Pause",
@@ -97,7 +98,7 @@
     "groups": {
       "work": {
         "title": "Work: people, agents and models",
-        "lead": "People talk in Ramflux, work and decisions are kept in Sylvode, and OpenPRX runs the AI agents that take part in both. Tensvode runs models locally."
+        "lead": "People talk in Ramflux, work and decisions are kept in Sylvode, and PRX runs the AI agents that take part in both. Tensvode runs models locally."
       },
       "infra": {
         "title": "Network, protection and delivery",
@@ -108,14 +109,14 @@
   },
   "projects": {
     "title": "Projects — Sylvode",
-    "description": "Find source code and licenses for Sylvode projects, including OpenPRX for running agents and Tensvode for running models locally.",
+    "description": "Find source code and licenses for Sylvode projects, including PRX for running agents and Tensvode for running models locally.",
     "h1": "Projects",
     "lead": "Sylvode develops and maintains these open-source projects. Each runs on hardware you control under the license in its repository.",
     "maturity": "All projects are before version 1.0. Interfaces can change between releases; each repository is the authoritative source for what a release contains.",
     "groups": {
       "work": {
         "title": "Work: people, agents and models",
-        "lead": "Talk in Ramflux and plan work in Sylvode. OpenPRX runs agents. Tensvode runs models."
+        "lead": "Talk in Ramflux and plan work in Sylvode. PRX runs agents. Tensvode runs models."
       },
       "infra": {
         "title": "Network, protection and delivery",
@@ -153,29 +154,29 @@
         "role": "Work, decisions and records, with AI agents as named members.",
         "text": "A project management platform with built-in governance (proposals, voting, decision records), a business-form engine, collaborative pages and sandboxed WASM plugins. Agents work through an MCP server, a CLI and the REST API, each call made under a named bot; signed webhooks and a runner hand tasks to agents."
       },
-      "openprx": {
-        "role": "AI agents that run on your machine.",
+      "prx": {
+        "role": "Independent AI agent runtime on your machine.",
         "text": "A self-hosted AI assistant framework in Rust. It works with many model providers, including local runtimes such as Tensvode, is reachable through messaging channels such as Signal, Telegram, Slack and Ramflux, and calls tools including MCP servers."
       },
       "tensvode": {
         "role": "Run and fine-tune language models on your own hardware.",
-        "text": "Tensvode is a Rust engine for inference and post-training. Use tv for local chat, model serving and quantization, and tv-train for LoRA fine-tuning on supported models. Run it independently or use it as a model provider for OpenPRX."
+        "text": "Tensvode is a Rust engine for inference and post-training. Use tv for local chat, model serving and quantization, and tv-train for LoRA fine-tuning on supported models. Run it independently or use it as a model provider for PRX."
       },
       "fluxpeer": {
         "role": "A private network between your own machines.",
         "text": "Self-hostable mesh networking for devices, servers and private services: direct peer-to-peer where possible, relay where not, WireGuard-compatible. Split-tunnel by default: you choose what is routed. Control and relay servers are part of the repository. Supports post-quantum hybrid TLS (X25519MLKEM768) on control and relay links, end-to-end peer hybrid confidentiality over direct TCP or blind relay tunnels, and ML-DSA-65 device authentication under versioned security policies (no FIPS 140 certification claim)."
       },
-      "prxWaf": {
+      "waf": {
         "role": "A filter in front of your web applications.",
         "text": "A web application firewall proxy built on Pingora, with multi-phase attack detection, a Rhai scripting engine, OWASP CRS and ModSecurity rule support, CrowdSec integration, WASM plugins and an admin UI in one binary. Release images are signed."
       },
-      "prxSd": {
+      "sd": {
         "role": "Malware detection and response on your hosts.",
         "text": "An antivirus engine for Linux, macOS and Windows that combines hash signatures, YARA rules, heuristics and optional machine learning, with real-time monitoring, quarantine, a CLI and a desktop GUI. Signature updates can come from your own mirror. Some features are Linux-only."
       },
-      "fenfa": {
+      "dist": {
         "role": "App builds delivered to testers' devices.",
-        "text": "Fenfa is a self-hosted distribution platform for iOS, Android, macOS, Windows and Linux builds: upload a build, get an install page with a QR code, register iOS devices for ad-hoc distribution. A single binary with its data in one SQLite file."
+        "text": "Dist is a self-hosted distribution platform for iOS, Android, macOS, Windows and Linux builds: upload a build, get an install page with a QR code, register iOS devices for ad-hoc distribution. A single binary with its data in one SQLite file."
       }
     }
   },
@@ -183,20 +184,19 @@
     "title": "About — Sylvode",
     "description": "Sylvode is a company registered in Tbilisi, Georgia. It develops and maintains open-source infrastructure that a team runs itself.",
     "h1": "About Sylvode",
-    "p1": "Sylvode is a company registered in Tbilisi, Georgia. It develops and maintains the open-source projects on this site: Ramflux, Sylvode, OpenPRX, Tensvode, Fluxpeer, PRX-WAF, PRX-SD and Fenfa.",
+    "p1": "Sylvode is a company registered in Tbilisi, Georgia. It develops and maintains the open-source projects on this site: Ramflux, Sylvode, PRX, Tensvode, Fluxpeer, WAF, SD and Dist.",
     "p2": "sylvode.org is the community home for these projects. It sells nothing: every project can be downloaded, built and run under its own open-source license.",
     "whyHeading": "Why these projects",
     "whyText1": "The projects cover the systems a working team relies on: conversation, planning and decisions, AI agents, local model inference, the network between machines, protection for hosts and web services, and delivery of app builds. They share a position: a team should be able to run the software it depends on, read how it works, and decide what leaves its machines.",
-    "whyText2": "That position shows in the defaults. Every project runs on infrastructure you control. The code is public, so behaviour can be checked. Ramflux encrypts end to end and keeps keys on the clients; Fluxpeer routes only the traffic you choose. Where AI agents take part, in Sylvode, Ramflux and OpenPRX, an agent has its own identity and acts within permissions a person grants.",
+    "whyText2": "That position shows in the defaults. Every project runs on infrastructure you control. The code is public, so behaviour can be checked. Ramflux encrypts end to end and keeps keys on the clients; Fluxpeer routes only the traffic you choose. Where AI agents take part, in Sylvode, Ramflux and PRX, an agent has its own identity and acts within permissions a person grants.",
     "runHeading": "How the projects are run",
-    "runText": "Development happens in public repositories on GitHub. Bug reports, feature requests and contributions go through each project's issue tracker and pull requests. Security issues are reported privately, as described in each repository's security policy. All projects are before version 1.0, and interfaces can change between releases. Every project except Fenfa has its core written in Rust; Fenfa is written in Go, and the Ramflux mobile clients use Swift and Kotlin.",
+    "runText": "Development happens in public repositories on GitHub. Bug reports, feature requests and contributions go through each project's issue tracker and pull requests. Security issues are reported privately, as described in each repository's security policy. All projects are before version 1.0, and interfaces can change between releases. Every project except Dist has its core written in Rust; Dist is written in Go, and the Ramflux mobile clients use Swift and Kotlin.",
     "sourceHeading": "Source code",
     "sourceText": "Find each project in its GitHub organisation.",
     "sourceOrgs": {
-      "openprx": "openprx — Sylvode, OpenPRX, PRX\u2011WAF, PRX\u2011SD, Fenfa",
+      "sylvode": "sylvode — Sylvode, PRX, Tensvode, WAF, SD, Dist, Plugins, Docs",
       "ramfluxhq": "ramfluxhq — Ramflux and its clients",
-      "fluxpeer": "fluxpeer — Fluxpeer",
-      "sylvode": "sylvode — Tensvode"
+      "fluxpeer": "fluxpeer — Fluxpeer"
     },
     "licensesHeading": "Licenses and trademarks",
     "licensesText": "The source code of each project is licensed as stated in its repository. A project's license covers its code; it does not grant rights to project names or logos. Questions about the use of names or logos can be sent to the email address in the company information.",

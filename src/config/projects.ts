@@ -14,7 +14,7 @@ export interface LicensePart {
 }
 
 export interface Project {
-  id: string; // anchor, e.g. 'prx-sd'
+  id: string; // anchor, e.g. 'sd'
   name: string; // display name, not translated
   group: Group;
   license: LicensePart[]; // as stated in the repository, SPDX notation
@@ -51,23 +51,21 @@ export const projects: Project[] = [
     name: 'Sylvode',
     group: 'work',
     license: [{ spdx: 'MIT OR Apache-2.0' }],
-    repo: 'https://github.com/openprx/sylvode',
-    site: 'https://openprx.dev/sylvode',
-    docs: 'https://docs.openprx.dev/en/openpr/',
+    repo: 'https://github.com/sylvode/sylvode',
+    docs: 'https://docs.sylvode.org/en/sylvode/',
     tag: 'formerly-openpr',
     textKey: 'sylvode'
   },
   {
-    id: 'openprx',
-    name: 'OpenPRX',
+    id: 'prx',
+    name: 'PRX',
     group: 'work',
     license: [{ spdx: 'MIT OR Apache-2.0' }],
-    repo: 'https://github.com/openprx/prx',
-    site: 'https://openprx.dev/prx',
-    docs: 'https://docs.openprx.dev/en/prx/',
+    repo: 'https://github.com/sylvode/prx',
+    docs: 'https://docs.sylvode.org/en/prx/',
     upstream: { name: 'ZeroClaw', url: 'https://github.com/zeroclaw-labs/zeroclaw' },
     relatedId: 'tensvode',
-    textKey: 'openprx'
+    textKey: 'prx'
   },
   {
     id: 'tensvode',
@@ -75,9 +73,9 @@ export const projects: Project[] = [
     group: 'work',
     license: [{ spdx: 'Apache-2.0' }],
     repo: tvRepo,
-    docs: `${tvRepo}/blob/${tvTag}/docs/CLI_AND_SERVER.md`,
+    docs: 'https://docs.sylvode.org/en/tensvode/',
     release: { tag: tvTag, url: `${tvRepo}/releases/tag/${tvTag}` },
-    relatedId: 'openprx',
+    relatedId: 'prx',
     textKey: 'tensvode'
   },
   {
@@ -93,33 +91,31 @@ export const projects: Project[] = [
     textKey: 'fluxpeer'
   },
   {
-    id: 'prx-waf',
-    name: 'PRX-WAF',
+    id: 'waf',
+    name: 'WAF',
     group: 'infra',
     license: [{ spdx: 'MIT OR Apache-2.0' }],
-    repo: 'https://github.com/openprx/prx-waf',
-    site: 'https://openprx.dev/prx-waf',
-    textKey: 'prxWaf'
+    repo: 'https://github.com/sylvode/waf',
+    docs: 'https://docs.sylvode.org/en/waf/',
+    textKey: 'waf'
   },
   {
-    id: 'prx-sd',
-    name: 'PRX-SD',
+    id: 'sd',
+    name: 'SD',
     group: 'infra',
     license: [{ spdx: 'MIT OR Apache-2.0' }],
-    repo: 'https://github.com/openprx/prx-sd',
-    site: 'https://openprx.dev/prx-sd',
-    docs: 'https://docs.openprx.dev/en/prx-sd/',
-    textKey: 'prxSd'
+    repo: 'https://github.com/sylvode/sd',
+    docs: 'https://docs.sylvode.org/en/sd/',
+    textKey: 'sd'
   },
   {
-    id: 'fenfa',
-    name: 'Fenfa',
+    id: 'dist',
+    name: 'Dist',
     group: 'infra',
     license: [{ spdx: 'MIT' }],
-    repo: 'https://github.com/openprx/fenfa',
-    site: 'https://openprx.dev/fenfa',
-    docs: 'https://docs.openprx.dev/en/fenfa/',
-    textKey: 'fenfa'
+    repo: 'https://github.com/sylvode/dist',
+    docs: 'https://docs.sylvode.org/en/dist/',
+    textKey: 'dist'
   }
 ];
 
@@ -133,8 +129,8 @@ export interface Relation {
 }
 
 export const relations: Relation[] = [
-  { from: 'sylvode', to: 'openprx', both: false, public: true, textKey: 'sylvodeOpenprx' },
-  { from: 'openprx', to: 'ramflux', both: true, public: true, textKey: 'openprxRamflux' }
+  { from: 'sylvode', to: 'prx', both: false, public: true, textKey: 'sylvodePrx' },
+  { from: 'prx', to: 'ramflux', both: true, public: true, textKey: 'prxRamflux' }
 ];
 
 // The guided tour of the family map (home page), in story order. Each catalogue
@@ -151,16 +147,15 @@ export interface TourStep {
 export const tour: TourStep[] = [
   { introduces: ['ramflux'], flows: [], caption: 'home.map.tour.ramflux' },
   { introduces: ['sylvode'], flows: [], caption: 'home.map.tour.sylvode' },
-  { introduces: ['openprx'], flows: ['sylvodeOpenprx'], caption: 'home.map.edge.sylvodeOpenprx' },
-  { introduces: [], flows: ['openprxRamflux'], caption: 'home.map.edge.openprxRamflux' },
+  { introduces: ['prx'], flows: ['sylvodePrx'], caption: 'home.map.edge.sylvodePrx' },
+  { introduces: [], flows: ['prxRamflux'], caption: 'home.map.edge.prxRamflux' },
   { introduces: ['tensvode'], flows: [], caption: 'home.map.tour.tensvode' },
-  { introduces: ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa'], flows: [], caption: 'home.map.tour.infra' }
+  { introduces: ['fluxpeer', 'waf', 'sd', 'dist'], flows: [], caption: 'home.map.tour.infra' }
 ];
 
 // Optional home page sections, switched at build time. The family map
-// section (with its module script and the three.js chunk) is off by default,
-// and so are the product groups on the home page: the hero's projects panel
-// links to the Projects page, which always lists every project.
+// section (with its module script and the three.js chunk) is off by default;
+// the product groups showcase the full Sylvode product matrix on the home page.
 // scripts/check-dist.mjs reads the same switches.
 export const showFamilyMap: boolean = false;
-export const showHomeProducts: boolean = false;
+export const showHomeProducts: boolean = true;

@@ -22,7 +22,8 @@
     "projects": "项目",
     "about": "关于",
     "label": "主导航",
-    "home": "Sylvode 首页"
+    "home": "Sylvode 首页",
+    "docs": "文档"
   },
   "footer": {
     "label": "页脚",
@@ -34,7 +35,7 @@
   "home": {
     "title": "Sylvode — 基础设施，由团队自己运行、读懂、掌控",
     "description": "Sylvode 维护可自托管的开源软件，涵盖团队沟通、项目协作、AI 代理、本地模型推理、组网、防护和应用分发。",
-    "h1": "基础设施，由团\u2060队自己运行、读懂、掌控。",
+    "h1": "基础设施，由团⁠队自己运行、读懂、掌控。",
     "h1Mark": "掌控",
     "lead": "Sylvode 开发和维护开源软件，服务于工作团队所依赖的系统。每个项目都可以从源码构建，并运行在你控制的基础设施上。",
     "actionProjects": "查看项目",
@@ -43,51 +44,51 @@
     "why": [
       {
         "title": "自己运行。",
-        "text": "每个项目都能从源码构建，运行在自己的服务器或设备上。例如，你可以用 Tensvode 在本地运行模型，再让 OpenPRX 调用它。"
+        "text": "每个项目都能从源码构建，运行在自己的服务器或设备上。例如，你可以用 Tensvode 在本地运行模型，再让 PRX 调用它。"
       },
       {
         "title": "读懂它的工作方式。",
         "text": "源代码以开源许可证公开，行为可以核查，不必只凭信任。"
       },
       {
-        "title": "决定哪些数据\u200b离\u2060开你的机器。",
+        "title": "决定哪些数据​离⁠开你的机器。",
         "text": "涉及个人数据时，默认配置让数据留在你自己手里：Ramflux 对消息做端到端加密，密钥只保存在客户端；Fluxpeer 只路由你选择的流量。"
       },
       {
-        "title": "AI\u00a0代\u2060理遵守同样的规则。",
-        "text": "在 Sylvode、Ramflux 和 OpenPRX 中，AI\u00a0代\u2060理使用自己的身份，在人授予的权限范围内行动。"
+        "title": "AI 代⁠理遵守同样的规则。",
+        "text": "在 Sylvode、Ramflux 和 PRX 中，AI 代⁠理使用自己的身份，在人授予的权限范围内行动。"
       }
     ],
     "mapHeading": "项目之间的关系",
     "mapLead": "了解各项目的分工。连线展示任务如何下发、代理如何参与对话。",
     "map": {
-      "groupWork": "工作：人、AI\u00a0代\u2060理与模型",
+      "groupWork": "工作：人、AI 代⁠理与模型",
       "groupInfra": "网络、防护与交付",
       "job": {
         "ramflux": "沟通",
         "sylvode": "规划决策",
-        "openprx": "运行代理",
+        "prx": "运行代理",
         "tensvode": "运行模型",
         "fluxpeer": "连接",
-        "prxWaf": "Web 防护",
-        "prxSd": "主机防护",
-        "fenfa": "分发构建"
+        "waf": "Web 防护",
+        "sd": "主机防护",
+        "dist": "分发构建"
       },
       "edge": {
-        "sylvodeOpenprx": "Sylvode 向 OpenPRX 下发任务和事件。",
-        "openprxRamflux": "OpenPRX 代理参与 Ramflux 中的对话。"
+        "sylvodePrx": "Sylvode 向 PRX 下发任务和事件。",
+        "prxRamflux": "PRX 代理参与 Ramflux 中的对话。"
       },
       "edgeLabel": {
-        "sylvodeOpenprx": "下发任务和事件",
-        "openprxRamflux": "代理参与对话"
+        "sylvodePrx": "下发任务和事件",
+        "prxRamflux": "代理参与对话"
       },
-      "textAlternative": "工作：人、AI 代理与模型 — Ramflux（沟通）、Sylvode（规划决策）、OpenPRX（运行代理）、Tensvode（运行模型）。Sylvode 向 OpenPRX 下发任务和事件；OpenPRX 代理参与 Ramflux 中的对话。网络、防护与交付 — Fluxpeer（连接）、PRX-WAF（Web 防护）、PRX-SD（主机防护）、Fenfa（分发构建）；各自独立运行。",
+      "textAlternative": "工作：人、AI 代理与模型 — Ramflux（沟通）、Sylvode（规划决策）、PRX（运行代理）、Tensvode（运行模型）。Sylvode 向 PRX 下发任务和事件；PRX 代理参与 Ramflux 中的对话。网络、防护与交付 — Fluxpeer（连接）、WAF（Web 防护）、SD（主机防护）、Dist（分发构建）；各自独立运行。",
       "tour": {
         "label": "逐步了解各项目",
         "ramflux": "人与 AI 在 Ramflux 中交流。",
         "sylvode": "工作、决策和记录保存在 Sylvode 中。",
         "tensvode": "Tensvode 在你自己的机器上运行模型。",
-        "infra": "Fluxpeer、PRX\u2011WAF、PRX\u2011SD 和 Fenfa 不依赖其他项目。",
+        "infra": "Fluxpeer、WAF、SD 和 Dist 不依赖其他项目。",
         "pause": "暂停导览",
         "play": "播放导览",
         "pauseShort": "暂停",
@@ -96,30 +97,30 @@
     },
     "groups": {
       "work": {
-        "title": "工作：人、AI\u00a0代\u2060理与模型",
-        "lead": "人在 Ramflux 中交流，工作与决策保存在 Sylvode 中，OpenPRX 运行的 AI\u00a0代\u2060理参与这两处的协作。Tensvode 在本地运行模型。"
+        "title": "工作：人、AI 代⁠理与模型",
+        "lead": "人在 Ramflux 中交流，工作与决策保存在 Sylvode 中，PRX 运行的 AI 代⁠理参与这两处的协作。Tensvode 在本地运行模型。"
       },
       "infra": {
         "title": "网络、防护与交付",
-        "lead": "工作所依托的底层：机器之间的私有网络、主机与 Web 服务的防护，以及你自\u2060己的应用构建的分发。"
+        "lead": "工作所依托的底层：机器之间的私有网络、主机与 Web 服务的防护，以及你自⁠己的应用构建的分发。"
       },
       "linkLabel": "详情"
     }
   },
   "projects": {
     "title": "项目 — Sylvode",
-    "description": "查看 Sylvode 的开源项目、源码和许可证，了解如何使用 OpenPRX 运行代理、用 Tensvode 在本地运行模型。",
+    "description": "查看 Sylvode 的开源项目、源码和许可证，了解如何使用 PRX 运行代理、用 Tensvode 在本地运行模型。",
     "h1": "项目",
     "lead": "Sylvode 开发和维护这些开源项目。每个项目都能运行在你控制的机器上，许可证以各自的仓库为准。",
     "maturity": "所有项目均未发布 1.0 版。接口可能在版本之间变化；各版本的具体内容以对应仓库为准。",
     "groups": {
       "work": {
-        "title": "工作：人、AI\u00a0代\u2060理与模型",
-        "lead": "在 Ramflux 中交流，用 Sylvode 规划工作。OpenPRX 运行代理，Tensvode 运行模型。"
+        "title": "工作：人、AI 代⁠理与模型",
+        "lead": "在 Ramflux 中交流，用 Sylvode 规划工作。PRX 运行代理，Tensvode 运行模型。"
       },
       "infra": {
         "title": "网络、防护与交付",
-        "lead": "四个独立的基础设施产品：连\u2060接、Web\u00a0防\u2060护、主\u2060机\u2060防\u2060护、分\u2060发\u2060构\u2060建。"
+        "lead": "四个独立的基础设施产品：连⁠接、Web 防⁠护、主⁠机⁠防⁠护、分⁠发⁠构⁠建。"
       }
     },
     "licenseLabel": "许可证",
@@ -127,10 +128,10 @@
       "colon": "：",
       "sep": "；",
       "scope": {
-        "core": "核\u2060心",
-        "officialClients": "官\u2060方客\u2060户\u2060端",
-        "coreComponents": "引\u2060擎、CLI、SDK 和服\u2060务\u2060器",
-        "guiClients": "图\u2060形客\u2060户\u2060端"
+        "core": "核⁠心",
+        "officialClients": "官⁠方客⁠户⁠端",
+        "coreComponents": "引⁠擎、CLI、SDK 和服⁠务⁠器",
+        "guiClients": "图⁠形客⁠户⁠端"
       },
       "exception": {
         "ramfluxAppStore": "，附 Ramflux App Store 例外条款"
@@ -146,36 +147,36 @@
     },
     "items": {
       "ramflux": {
-        "role": "面向人、设备和 AI\u00a0参与者的加密对话。",
+        "role": "面向人、设备和 AI 参与者的加密对话。",
         "text": "可自托管的端到端加密通信核心，支持私有节点、联邦和本地优先的客户端。服务器只路由和存储不透明的记录；身份与加密密钥由客户端持有。iOS、Android、桌面和终端客户端位于各自的仓库中。"
       },
       "sylvode": {
-        "role": "工作、决策与记录，AI\u00a0代\u2060理作为具名成员参与。",
+        "role": "工作、决策与记录，AI 代⁠理作为具名成员参与。",
         "text": "内置治理功能（提案、投票、决策记录）的项目管理平台，包含业务表单引擎、协作页面和在沙箱中运行的 WASM 插件。代理通过 MCP 服务器、CLI 和 REST API 工作，每次调用都以具名机器人的身份发出；签名的 webhook 和 runner 把任务交给代理。"
       },
-      "openprx": {
-        "role": "运行在你自己机器上的 AI\u00a0代\u2060理。",
+      "prx": {
+        "role": "运行在你自己机器上的独立 AI 代⁠理运行时。",
         "text": "用 Rust 编写的自托管 AI 助手框架。对接多家模型提供商，包括 Tensvode 等本地运行时；可通过 Signal、Telegram、Slack 和 Ramflux 等消息渠道访问，并可调用包括 MCP 服务器在内的工具。"
       },
       "tensvode": {
         "role": "在自己的机器上运行和微调语言模型。",
-        "text": "Tensvode 是用 Rust 编写的推理与后训练引擎。用 tv 在本地对话、提供模型服务或进行量化，用 tv-train 对支持的模型做 LoRA 微调。可独立使用，也可为 OpenPRX 提供推理服务。"
+        "text": "Tensvode 是用 Rust 编写的推理与后训练引擎。用 tv 在本地对话、提供模型服务或进行量化，用 tv-train 对支持的模型做 LoRA 微调。可独立使用，也可为 PRX 提供推理服务。"
       },
       "fluxpeer": {
         "role": "你自己机器之间的私有网络。",
         "text": "可自托管的网状组网，连接设备、服务器和私有服务：尽量点对点直连，不能直连时走中继，兼容 WireGuard。默认分流隧道：哪些流量走隧道，由你选择。控制服务器和中继服务器包含在仓库中。在版本化安全策略下支持控制与中继链路后量子混合 TLS（X25519MLKEM768）、经直连 TCP 或盲中继隧道的端到端节点混合保密以及 ML-DSA-65 设备认证（不宣称 FIPS 140 认证）。"
       },
-      "prxWaf": {
+      "waf": {
         "role": "部署在 Web 应用前面的过滤层。",
         "text": "基于 Pingora 的 Web 应用防火墙代理，具备多阶段攻击检测、Rhai 脚本引擎，支持 OWASP CRS 和 ModSecurity 规则，集成 CrowdSec，支持 WASM 插件，并在单个二进制文件中提供管理界面。发布镜像经过签名。"
       },
-      "prxSd": {
+      "sd": {
         "role": "主机上的恶意软件检测与响应。",
         "text": "适用于 Linux、macOS 和 Windows 的反病毒引擎，结合哈希特征、YARA 规则、启发式检测和可选的机器学习，提供实时监控、隔离、CLI 和桌面图形界面。特征库更新可以来自你自己的镜像。部分功能仅限 Linux。"
       },
-      "fenfa": {
+      "dist": {
         "role": "把应用构建分发到测试人员的设备。",
-        "text": "Fenfa（分发）是自托管的分发平台，支持 iOS、Android、macOS、Windows 和 Linux 构建：上传构建，得到带二维码的安装页面，并可为 ad-hoc 分发登记 iOS 设备。单个二进制文件，数据保存在一个 SQLite 文件中。"
+        "text": "Dist是自托管的分发平台，支持 iOS、Android、macOS、Windows 和 Linux 构建：上传构建，得到带二维码的安装页面，并可为 ad-hoc 分发登记 iOS 设备。单个二进制文件，数据保存在一个 SQLite 文件中。"
       }
     }
   },
@@ -183,20 +184,19 @@
     "title": "关于 — Sylvode",
     "description": "Sylvode 是一家在格鲁吉亚第比利斯注册的公司，开发和维护团队可自行运行的开源基础设施。",
     "h1": "关于 Sylvode",
-    "p1": "Sylvode 是一家在格鲁吉亚第比利斯注册的公司。它开发和维护本站的开源项目：Ramflux、Sylvode、OpenPRX、Tensvode、Fluxpeer、PRX-WAF、PRX-SD 和 Fenfa。",
+    "p1": "Sylvode 是一家在格鲁吉亚第比利斯注册的公司。它开发和维护本站的开源项目：Ramflux、Sylvode、PRX、Tensvode、Fluxpeer、WAF、SD 和 Dist。",
     "p2": "sylvode.org 是这些项目的社区主页。本站不销售任何产品：每个项目都可以下载、构建，并按各自的开源许可证运行。",
     "whyHeading": "为什么是这些项目",
-    "whyText1": "这些项目覆盖工作团队所依赖的系统：沟通、规划与决策、AI\u00a0代\u2060理、本地模型推理、机器之间的网络、主机与 Web 服务的防护，以及应用构建的分发。它们有共同的立场：团队应当能够运行自己依赖的软件，读懂它如何工作，并决定什么离开自己的机器。",
-    "whyText2": "这一立场体现在默认设置中。每个项目都运行在你控制的基础设施上。代码是公开的，行为可以核查。Ramflux 采用端到端加密，密钥保存在客户端；Fluxpeer 只路由你选择的流量。在 Sylvode、Ramflux 和 OpenPRX 中，AI\u00a0代\u2060理有自己的身份，在人授予的权限范围内行动。",
+    "whyText1": "这些项目覆盖工作团队所依赖的系统：沟通、规划与决策、AI 代⁠理、本地模型推理、机器之间的网络、主机与 Web 服务的防护，以及应用构建的分发。它们有共同的立场：团队应当能够运行自己依赖的软件，读懂它如何工作，并决定什么离开自己的机器。",
+    "whyText2": "这一立场体现在默认设置中。每个项目都运行在你控制的基础设施上。代码是公开的，行为可以核查。Ramflux 采用端到端加密，密钥保存在客户端；Fluxpeer 只路由你选择的流量。在 Sylvode、Ramflux 和 PRX 中，AI 代⁠理有自己的身份，在人授予的权限范围内行动。",
     "runHeading": "项目如何运作",
-    "runText": "开发在 GitHub 上的公开仓库中进行。缺陷报告、功能请求和贡献通过各项目的问题跟踪和 pull request 提交。安全问题按各仓库的安全策略私下报告。所有项目均处于 1.0 版本之前，接口可能在版本之间变化。除 Fenfa 外，每个项目的核心都用 Rust 编写；Fenfa 用 Go 编写，Ramflux 的移动客户端使用 Swift 和 Kotlin。",
+    "runText": "开发在 GitHub 上的公开仓库中进行。缺陷报告、功能请求和贡献通过各项目的问题跟踪和 pull request 提交。安全问题按各仓库的安全策略私下报告。所有项目均处于 1.0 版本之前，接口可能在版本之间变化。除 Dist 外，每个项目的核心都用 Rust 编写；Dist 用 Go 编写，Ramflux 的移动客户端使用 Swift 和 Kotlin。",
     "sourceHeading": "源代码",
     "sourceText": "各项目的源代码分布在以下 GitHub 组织中。",
     "sourceOrgs": {
-      "openprx": "openprx — Sylvode、OpenPRX、PRX\u2011WAF、PRX\u2011SD、Fenfa",
+      "sylvode": "sylvode — Sylvode、PRX、Tensvode、WAF、SD、Dist、Plugins、Docs",
       "ramfluxhq": "ramfluxhq — Ramflux 及其客户端",
-      "fluxpeer": "fluxpeer — Fluxpeer",
-      "sylvode": "sylvode — Tensvode"
+      "fluxpeer": "fluxpeer — Fluxpeer"
     },
     "licensesHeading": "许可证与商标",
     "licensesText": "各项目的源代码按其仓库中注明的许可证授权。项目的许可证只覆盖其代码，不授予项目名称或标识的使用权。如需使用名称或标识，请发送邮件至公司信息中的邮箱地址咨询。",

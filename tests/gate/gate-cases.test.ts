@@ -88,7 +88,7 @@ const bypasses: Case[] = [
   { name: 'G7 legal name under a hiding class', mutate: edit('about/index.html', (s) => s.replace(LEGAL_DD, '<dd class="fm-vh" itemprop="legalName">Sylvode LLC</dd>')), expect: /lacks the visible legal name/ },
   { name: 'G8 JSON note and public:false in JS', mutate: appendJs(`;JSON.parse('{"note":"x","public":false}');`), expect: /note.*catalogue data outside the client data contract/, map: 'on' },
   { name: 'G8 escaped note key in JS', mutate: appendJs(`;JSON.parse('{"no\\x74e":"x"}');`), expect: /note.*catalogue data outside the client data contract/, map: 'on' },
-  { name: 'G8 relation literal in JS', mutate: appendJs(';var r={from:"ramflux",to:"fenfa",both:!1};'), expect: /from\|to.*catalogue data outside the client data contract/, map: 'on' },
+  { name: 'G8 relation literal in JS', mutate: appendJs(';var r={from:"ramflux",to:"dist",both:!1};'), expect: /from\|to.*catalogue data outside the client data contract/, map: 'on' },
   { name: 'G9 script in a .htm file', mutate: (d) => writeFileSync(join(d, 'x.htm'), '<script>alert(1)</script>'), expect: /x\.htm: <script> in a non-HTML markup file/ },
   { name: 'G9 script in an SVG', mutate: edit('icons/arrow-right.svg', (s) => s.replace('</svg>', '<script>alert(1)</script></svg>')), expect: /arrow-right\.svg: <script> in a non-HTML markup file/ },
   { name: 'G9 script in an XML file', mutate: edit('sitemap-0.xml', (s) => s.replace('</urlset>', '<script xmlns="http://www.w3.org/1999/xhtml">alert(1)</script></urlset>')), expect: /sitemap-0\.xml: <script> in a non-HTML markup file/ },
@@ -120,7 +120,7 @@ const regressions: Case[] = [
   { name: 'data-map public flag', mutate: editMap((d) => (d.relations[0].public = false)), expect: /data-map contains "note" or "public"/, map: 'on' },
   {
     name: 'data-map relation not declared in projects.ts',
-    mutate: editMap((d) => d.relations.push({ from: 'fenfa', to: 'fluxpeer', both: false, textKey: 'x' })),
+    mutate: editMap((d) => d.relations.push({ from: 'dist', to: 'fluxpeer', both: false, textKey: 'x' })),
     expect: /data-map relations differ from the public relations/, map: 'on'
   },
   { name: 'data-map product renamed', mutate: editMap((d) => (d.products[0].id = 'other')), expect: /data-map products differ/, map: 'on' },
@@ -145,11 +145,11 @@ const regressions: Case[] = [
 // Home: the hero's projects panel links every project to its panel on the
 // Projects page; the product cards below it follow their switch.
 const home: Case[] = [
-  { name: 'hero row link without a target', mutate: edit('zh/projects/index.html', (s) => s.replace(' id="fenfa"', '')), expect: /hero row link \/zh\/projects\/#fenfa has no target/ },
-  { name: 'hero row missing', mutate: edit('index.html', (s) => s.replace(/<a class="brow" href="\/projects\/#prx-sd">/, '<a href="/projects/#prx-sd">')), expect: /hero projects panel links .*expected/ },
+  { name: 'hero row link without a target', mutate: edit('zh/projects/index.html', (s) => s.replace(' id="dist"', '')), expect: /hero row link \/zh\/projects\/#dist has no target/ },
+  { name: 'hero row missing', mutate: edit('index.html', (s) => s.replace(/<a class="brow" href="\/projects\/#sd">/, '<a href="/projects/#sd">')), expect: /hero projects panel links .*expected/ },
   {
     name: 'product card on home with the products off',
-    mutate: inject('index.html', '<a class="pcard" href="/projects/#fenfa">Fenfa</a>'),
+    mutate: inject('index.html', '<a class="pcard" href="/projects/#dist">Dist</a>'),
     expect: /product cards while the home products are off/,
     products: 'off'
   },
@@ -163,6 +163,8 @@ const georgian: Case[] = [
   { name: 'ka About without the security section', mutate: edit('ka/about/index.html', (s) => s.replace('id="security"', 'id="sec"')), expect: /ka\/about\/index\.html: About page lacks a section with id="security"/ },
   { name: 'legal name in ka body text', mutate: inject('ka/projects/index.html', '<p>Sylvode LLC</p>'), expect: /ka\/projects\/index\.html: "Sylvode LLC" in visible text outside the company panel/ },
   { name: 'link to /ka/contact/', mutate: inject('ka/about/index.html', '<a href="/ka/contact/">x</a>'), expect: /ka\/about\/index\.html: link to the removed Contact page/ },
+  { name: 'legacy openprx.dev link', mutate: inject('projects/index.html', '<a href="https://openprx.dev/prx">x</a>'), expect: /forbidden term/ },
+  { name: 'legacy PRX-WAF name', mutate: inject('projects/index.html', '<p>PRX-WAF</p>'), expect: /forbidden term/ },
   { name: 'Georgian pricing word', mutate: inject('ka/projects/index.html', '<p>ფასები</p>'), expect: /ka\/projects\/index\.html: forbidden term/ },
   { name: 'entry module on ka About', mutate: (d) => inject('ka/about/index.html', `<script type="module" src="/_astro/${astro(d, /^FamilyMap\./)}"></script>`)(d), expect: /ka\/about\/index\.html: script .* on a page other than home/, map: 'on' },
   { name: 'ka home without its module', mutate: edit('ka/index.html', (s) => s.replace(/<script type="module"[^>]*><\/script>/, '')), expect: /ka\/index\.html: expected exactly 1 module script/, map: 'on' },

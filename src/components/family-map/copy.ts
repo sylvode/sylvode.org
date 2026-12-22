@@ -7,9 +7,9 @@ export interface FamilyMapCopy {
   textAlternative: string;
   groupWork: string;
   groupInfra: string;
-  /** Keyed by the catalogue textKey, e.g. `prxWaf`. */
+  /** Keyed by the catalogue textKey, e.g. `waf`. */
   job: Record<string, string>;
-  /** Edge sentences for the text form, keyed by the relation key, e.g. `sylvodeOpenprx`. */
+  /** Edge sentences for the text form, keyed by the relation key, e.g. `sylvodePrx`. */
   edge: Record<string, string>;
   /** Short edge labels drawn under the wires, same keys as `edge`. */
   edgeLabel: Record<string, string>;

@@ -44,8 +44,8 @@ import en from '../../src/i18n/en.json' with { type: 'json' };
 // The real catalogue and dictionary. The relations add two non-public
 // fixtures, so every test also proves non-public relations are filtered out.
 const nonPublic: (MapRelation & { note: string })[] = [
-  { from: 'fenfa', to: 'fluxpeer', both: false, public: false, note: 'fixture note one' },
-  { from: 'prx-sd', to: 'openprx', both: true, public: false, note: 'fixture note two' }
+  { from: 'dist', to: 'fluxpeer', both: false, public: false, note: 'fixture note one' },
+  { from: 'sd', to: 'prx', both: true, public: false, note: 'fixture note two' }
 ];
 const catProjects: MapProject[] = projects;
 const catRelations: MapRelation[] = [...relations, ...nonPublic];
@@ -154,7 +154,7 @@ test('drawn edges equal the public relations, in both drawings', () => {
 
 test('non-public relations are never drawn', () => {
   const s = scene('wide');
-  assert.ok(!s.edges.some((e) => (e.from === 'ramflux' && e.to === 'sylvode') || e.from === 'prx-waf'));
+  assert.ok(!s.edges.some((e) => (e.from === 'ramflux' && e.to === 'sylvode') || e.from === 'waf'));
 });
 
 test('a relation that becomes public appears; one that stops being public disappears', () => {
@@ -162,32 +162,32 @@ test('a relation that becomes public appears; one that stops being public disapp
   assert.equal(scene('wide', noEdges).edges.length, 0);
   assert.equal(scene('wide', noEdges).elements.filter((e) => e.cls === 'fm-wire').length, 0);
   const one = catRelations.map((r, i) => ({ ...r, public: i === 0 }));
-  assert.deepEqual(scene('narrow', one).edges.map((e) => [e.from, e.to]), [['sylvode', 'openprx']]);
+  assert.deepEqual(scene('narrow', one).edges.map((e) => [e.from, e.to]), [['sylvode', 'prx']]);
 });
 
 test('a public relation that cannot be drawn in a row fails the build', () => {
   // A Sylvode -> Ramflux edge closes a cycle with the two current edges.
   const cycle = [...catRelations, { from: 'sylvode', to: 'ramflux', both: false, public: true, textKey: 'home.map.edge.x' }];
   assert.throws(() => scene('wide', cycle), /cycle/);
-  const branch = [...catRelations, { from: 'openprx', to: 'tensvode', both: false, public: true, textKey: 'provider' }];
+  const branch = [...catRelations, { from: 'prx', to: 'tensvode', both: false, public: true, textKey: 'provider' }];
   assert.throws(() => relationChain(catProjects, branch, catGroupOrder), /more than two public relations/);
-  const cross = [...catRelations, { from: 'fenfa', to: 'openprx', both: false, public: true, textKey: 'home.map.edge.x' }];
+  const cross = [...catRelations, { from: 'dist', to: 'prx', both: false, public: true, textKey: 'home.map.edge.x' }];
   assert.throws(() => scene('wide', cross), /crosses groups/);
 });
 
 test('row order keeps the chain first, then Tensvode, with infra in catalogue order', () => {
   const work = catProjects.filter((p) => p.group === 'work');
   const pub = catRelations.filter((r) => r.public);
-  assert.deepEqual(rowOrder(work, pub).map((p) => p.id), ['sylvode', 'openprx', 'ramflux', 'tensvode']);
+  assert.deepEqual(rowOrder(work, pub).map((p) => p.id), ['sylvode', 'prx', 'ramflux', 'tensvode']);
   const infra = catProjects.filter((p) => p.group === 'infra');
-  assert.deepEqual(rowOrder(infra, []).map((p) => p.id), ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa']);
+  assert.deepEqual(rowOrder(infra, []).map((p) => p.id), ['fluxpeer', 'waf', 'sd', 'dist']);
 });
 
 test('every product has its solids and only the eight products are drawn', () => {
   const s = scene('wide');
   const resolve = textResolver(catProjects, catRelations, mapCopy, 'en');
   const names = s.elements.filter((e) => e.cls === 'fm-name').map((e) => (e.tag === 'text' ? resolve(e.text) : ''));
-  assert.deepEqual(names.sort(), ['Fenfa', 'Fluxpeer', 'OpenPRX', 'PRX-SD', 'PRX-WAF', 'Ramflux', 'Sylvode', 'Tensvode']);
+  assert.deepEqual(names.sort(), ['Dist', 'Fluxpeer', 'PRX', 'Ramflux', 'SD', 'Sylvode', 'Tensvode', 'WAF']);
   const unknown = [...catProjects, { id: 'not-a-product', name: 'Not a product', group: 'infra', repo: 'https://example.org/x', textKey: 'notAProduct' }];
   assert.throws(() => scene('wide', catRelations, unknown), /no solids/);
 });
@@ -210,9 +210,9 @@ test('helpers', () => {
 });
 
 test('missing dictionary keys fail loudly', () => {
-  const copy = { ...mapCopy, job: { ...mapCopy.job, fenfa: '' } };
+  const copy = { ...mapCopy, job: { ...mapCopy.job, dist: '' } };
   const resolve = textResolver(catProjects, catRelations, copy, 'en');
-  assert.throws(() => resolve({ kind: 'job', id: 'fenfa' }), /home\.map\.job\.fenfa/);
+  assert.throws(() => resolve({ kind: 'job', id: 'dist' }), /home\.map\.job\.dist/);
 });
 
 test('product pictograms: every catalogue product, one viewBox, every point inside it', () => {
@@ -240,20 +240,20 @@ test('product pictograms: every catalogue product, one viewBox, every point insi
 
 test('relation chain for the hero card follows the map row and the edge directions', () => {
   const c = relationChain(catProjects, catRelations, catGroupOrder);
-  assert.deepEqual(c.members.map((p) => p.id), ['sylvode', 'openprx', 'ramflux']);
+  assert.deepEqual(c.members.map((p) => p.id), ['sylvode', 'prx', 'ramflux']);
   assert.deepEqual(c.links.map((l) => [l.from.id, l.to.id, l.dir]), [
-    ['sylvode', 'openprx', 'down'],
-    ['openprx', 'ramflux', 'both']
+    ['sylvode', 'prx', 'down'],
+    ['prx', 'ramflux', 'both']
   ]);
   for (const l of c.links) assert.ok(mapCopy.edgeLabel[l.relation.textKey!.split('.').pop()!]);
   const none = relationChain(catProjects, catRelations.map((r) => ({ ...r, public: false })), catGroupOrder);
   assert.deepEqual(none, { members: [], links: [] });
-  // Two one-way edges into OpenPRX: the second rail points up.
-  const inward = catRelations.map((r) => (r.from === 'openprx' ? { ...r, from: 'ramflux', to: 'openprx', both: false } : r));
+  // Two one-way edges into PRX: the second rail points up.
+  const inward = catRelations.map((r) => (r.from === 'prx' ? { ...r, from: 'ramflux', to: 'prx', both: false } : r));
   const rc = relationChain(catProjects, inward, catGroupOrder);
   assert.deepEqual(rc.links.map((l) => [l.from.id, l.to.id, l.dir]), [
-    ['ramflux', 'openprx', 'down'],
-    ['openprx', 'sylvode', 'up']
+    ['ramflux', 'prx', 'down'],
+    ['prx', 'sylvode', 'up']
   ]);
 });
 
@@ -355,17 +355,17 @@ test('tour: every product introduced exactly once, flows only along public relat
     for (const f of s.flows) assert.ok(!infra.has(pub[f].from) && !infra.has(pub[f].to));
     if (s.introduces.some((id) => infra.has(id))) assert.deepEqual(s.flows, []);
   }
-  // The story order: Ramflux, Sylvode, OpenPRX (Sylvode -> OpenPRX), the loop, Tensvode, the ground layer.
-  assert.deepEqual(steps.map((s) => s.introduces), [['ramflux'], ['sylvode'], ['openprx'], [], ['tensvode'], ['fluxpeer', 'prx-waf', 'prx-sd', 'fenfa']]);
-  // Step 4's caption names OpenPRX and Ramflux only, so it emphasises exactly those.
-  assert.deepEqual([...steps[3].emphasis].sort(), ['openprx', 'ramflux']);
+  // The story order: Ramflux, Sylvode, PRX (Sylvode -> PRX), the loop, Tensvode, the ground layer.
+  assert.deepEqual(steps.map((s) => s.introduces), [['ramflux'], ['sylvode'], ['prx'], [], ['tensvode'], ['fluxpeer', 'waf', 'sd', 'dist']]);
+  // Step 4's caption names PRX and Ramflux only, so it emphasises exactly those.
+  assert.deepEqual([...steps[3].emphasis].sort(), ['prx', 'ramflux']);
   assert.deepEqual(
     steps.map((s) => captionText(en, s.caption)),
     [
       en.home.map.tour.ramflux,
       en.home.map.tour.sylvode,
-      en.home.map.edge.sylvodeOpenprx,
-      en.home.map.edge.openprxRamflux,
+      en.home.map.edge.sylvodePrx,
+      en.home.map.edge.prxRamflux,
       en.home.map.tour.tensvode,
       en.home.map.tour.infra
     ]
@@ -382,9 +382,9 @@ test('tour validation fails loudly', () => {
   const hidden = tour.map((s) => (s.introduces.includes('fluxpeer') ? { ...s, flows: ['x'] } : s));
   assert.throws(() => resolveTour(catProjects, catRelations, hidden), /not a public relation/);
   // Infrastructure products have no public relation: a flow in their step is refused.
-  const extraFlow = tour.map((s) => (s.introduces.includes('fluxpeer') ? { ...s, flows: ['sylvodeOpenprx'] } : s));
+  const extraFlow = tour.map((s) => (s.introduces.includes('fluxpeer') ? { ...s, flows: ['sylvodePrx'] } : s));
   assert.throws(() => resolveTour(catProjects, catRelations, extraFlow), /without a public relation/);
-  const noFlow = tour.map((s) => ({ ...s, flows: s.flows.filter((f) => f !== 'openprxRamflux') }));
+  const noFlow = tour.map((s) => ({ ...s, flows: s.flows.filter((f) => f !== 'prxRamflux') }));
   assert.throws(() => resolveTour(catProjects, catRelations, noFlow), /never flows/);
   assert.throws(() => captionText(en, 'home.map.tour.nothing'), /missing dictionary key home\.map\.tour\.nothing/);
 });
@@ -393,8 +393,8 @@ test('animated map helpers: path parsing, triangulation, packet box', () => {
   assert.deepEqual(parsePath('M1 2L3 4L5 6Z'), { pts: [[1, 2], [3, 4], [5, 6]], closed: true });
   assert.deepEqual(parsePath('M257.9 203L522.1 203').closed, false);
   assert.throws(() => parsePath('M0 0C1 1 2 2 3 3'), /unsupported/);
-  // Fenfa's accent arrow is concave: its triangles must cover exactly its area.
-  const arrow = SOLIDS.fenfa.arrow!;
+  // Dist's accent arrow is concave: its triangles must cover exactly its area.
+  const arrow = SOLIDS.dist.arrow!;
   const area = (pts: number[][]) => Math.abs(pts.reduce((a, p, i) => a + p[0] * pts[(i + 1) % pts.length][1] - pts[(i + 1) % pts.length][0] * p[1], 0)) / 2;
   const t = triangulate(arrow);
   assert.equal(t.length, (arrow.length - 2) * 3);
@@ -451,8 +451,8 @@ test('map data: only ids, groups, the public relations reduced to four fields, a
     catProjects.map((p) => ({ id: p.id, group: p.group }))
   );
   assert.deepEqual(d.relations, [
-    { from: 'sylvode', to: 'openprx', both: false, textKey: 'sylvodeOpenprx' },
-    { from: 'openprx', to: 'ramflux', both: true, textKey: 'openprxRamflux' }
+    { from: 'sylvode', to: 'prx', both: false, textKey: 'sylvodePrx' },
+    { from: 'prx', to: 'ramflux', both: true, textKey: 'prxRamflux' }
   ]);
   for (const s of d.steps) assert.deepEqual(Object.keys(s).sort(), ['emphasis', 'flows']);
   const json = JSON.stringify(d);
