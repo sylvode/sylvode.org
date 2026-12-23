@@ -31,7 +31,7 @@ export interface Project {
 export const groupOrder: Group[] = ['work', 'infra'];
 
 const tvRepo = 'https://github.com/sylvode/tensvode';
-const tvTag = 'v0.6.0';
+const tvTag = 'v0.6.5';
 
 export const projects: Project[] = [
   {
