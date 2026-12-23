@@ -63,7 +63,6 @@ export const projects: Project[] = [
     license: [{ spdx: 'MIT OR Apache-2.0' }],
     repo: 'https://github.com/sylvode/prx',
     docs: 'https://docs.sylvode.org/en/prx/',
-    upstream: { name: 'ZeroClaw', url: 'https://github.com/zeroclaw-labs/zeroclaw' },
     relatedId: 'tensvode',
     textKey: 'prx'
   },
